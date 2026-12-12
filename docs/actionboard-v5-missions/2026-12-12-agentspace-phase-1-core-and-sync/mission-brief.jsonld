@@ -1,0 +1,294 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Project",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync",
+      "name": "Agentspace Phase 1: Core and Sync",
+      "description": "Ship the framework-free document core and a self-hostable real-time sync server that the Agentspace editor and agent layer will build on.",
+      "identifier": "agentspace-phase-1-core-and-sync",
+      "startDate": "2026-12-12",
+      "subjectOf": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:brief"
+        }
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:brief",
+      "name": "Mission Brief — Agentspace Phase 1: Core and Sync",
+      "about": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync"
+      },
+      "datePublished": "2026-12-12",
+      "creator": {
+        "@id": "urn:voltron:lion:main"
+      },
+      "abstract": "Ship the framework-free document core and a self-hostable real-time sync server that the Agentspace editor and agent layer will build on."
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:main",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Black Agent",
+      "description": "Mission commander. Plans, delegates, gates, reports."
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope",
+      "name": "Scope",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:4"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:5"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:6"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:1",
+      "name": "pnpm + Turborepo monorepo with CI (Node 20/22), MIT license, contributing guide,",
+      "description": "pnpm + Turborepo monorepo with CI (Node 20/22), MIT license, contributing guide, changesets.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:2",
+      "name": "`@agentspace/core` Lexical node set: all v1 block nodes and text formats (spec §",
+      "description": "`@agentspace/core` Lexical node set: all v1 block nodes and text formats (spec §6.1), headless editor.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:3",
+      "name": "Unique block IDs (Lexical NodeState) maintained across insert, split, merge, pas",
+      "description": "Unique block IDs (Lexical NodeState) maintained across insert, split, merge, paste and delete.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:4",
+      "name": "Yjs mapping via `@lexical/yjs` plus headless `readDoc` / `editDoc` / title metad",
+      "description": "Yjs mapping via `@lexical/yjs` plus headless `readDoc` / `editDoc` / title metadata.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:5",
+      "name": "`@agentspace/server`: WebSocket sync (y-protocols), auth hook with viewer/editor",
+      "description": "`@agentspace/server`: WebSocket sync (y-protocols), auth hook with viewer/editor/agent roles, doc registry.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope:6",
+      "name": "Persistence adapters: memory and SQLite.",
+      "description": "Persistence adapters: memory and SQLite.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:scope"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope",
+      "name": "Out of Scope",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope:4"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope:1",
+      "name": "Editor UI and React package (Phase 2).",
+      "description": "Editor UI and React package (Phase 2).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope:2",
+      "name": "Suggestions, proposals and agent API/MCP (Phase 3).",
+      "description": "Suggestions, proposals and agent API/MCP (Phase 3).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope:3",
+      "name": "Import/export converters, comments, Postgres adapter (Phase 4).",
+      "description": "Import/export converters, comments, Postgres adapter (Phase 4).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope:4",
+      "name": "Publishing to npm.",
+      "description": "Publishing to npm.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:out-of-scope"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:success-criteria",
+      "name": "Success Criteria",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:4"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:5"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:1",
+      "name": "Two Node clients connected to the server edit one doc and converge — checked by ",
+      "description": "Two Node clients connected to the server edit one doc and converge — checked by `packages/server/test/sync/sync.test.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:2",
+      "name": "Block IDs stay valid and unique across random split/merge/paste/delete sequences",
+      "description": "Block IDs stay valid and unique across random split/merge/paste/delete sequences — checked by the fast-check suites in `packages/core/test`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:3",
+      "name": "Three peers with concurrent edits converge with unique IDs — checked by `converg",
+      "description": "Three peers with concurrent edits converge with unique IDs — checked by `convergence.property.test.ts` and `multi-client.test.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:4",
+      "name": "Acked edits survive a server restart without compaction — checked by `test/sync/",
+      "description": "Acked edits survive a server restart without compaction — checked by `test/sync/persistence.test.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:5",
+      "name": "CI is green on Node 20 and 22, and `pnpm build` emits ESM + CJS + d.ts for both ",
+      "description": "CI is green on Node 20 and 22, and `pnpm build` emits ESM + CJS + d.ts for both packages.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:success-criteria"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraints",
+      "name": "Constraints",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraint:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraint:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraint:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraint:4"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraint:1",
+      "name": "Lexical and Yjs are the only reused engines; ProseMirror is not used; everything",
+      "description": "Lexical and Yjs are the only reused engines; ProseMirror is not used; everything else is built in-house.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraint:2",
+      "name": "TypeScript strict; no source file over 150 lines; no code comments beyond a file",
+      "description": "TypeScript strict; no source file over 150 lines; no code comments beyond a file header.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraint:3",
+      "name": "Agents never get a raw WebSocket — role `agent` is rejected with close code 4403",
+      "description": "Agents never get a raw WebSocket — role `agent` is rejected with close code 4403.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraint:4",
+      "name": "Assumes Node ≥20 and pnpm 9 on the developer machine.",
+      "description": "Assumes Node ≥20 and pnpm 9 on the developer machine.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:constraints"
+      }
+    }
+  ]
+}

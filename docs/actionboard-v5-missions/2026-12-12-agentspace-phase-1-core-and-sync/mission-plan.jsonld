@@ -1,0 +1,741 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Project",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync",
+      "member": [
+        {
+          "@id": "urn:voltron:lion:red"
+        },
+        {
+          "@id": "urn:voltron:lion:blue"
+        },
+        {
+          "@id": "urn:voltron:lion:yellow"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:brief"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:plan"
+        }
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:plan",
+      "name": "Mission Plan — Agentspace Phase 1: Core and Sync",
+      "about": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync"
+      },
+      "datePublished": "2026-12-12",
+      "creator": {
+        "@id": "urn:voltron:lion:main"
+      },
+      "abstract": "Five assignments across Red, Blue and Yellow Agents; six risks. Awaiting go/no-go.",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:1"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:2"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:3"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:4"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:5"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:red",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Red Agent",
+      "description": "Rapid execution specialist. Writes code, scaffolds features.",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "specialty",
+        "value": "rapid-execution"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:blue",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Blue Agent",
+      "description": "Data and integrations specialist.",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "specialty",
+        "value": "data-integrations"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:yellow",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Yellow Agent",
+      "description": "Quality and defense specialist.",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "specialty",
+        "value": "quality-defense"
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:1",
+      "name": "Scaffold monorepo, CI, license, package skeletons [Task 1]",
+      "description": "Scaffold monorepo, CI, license, package skeletons [Task 1]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:package.json"
+        },
+        {
+          "@id": "urn:voltron:file:pnpm-workspace.yaml"
+        },
+        {
+          "@id": "urn:voltron:file:turbo.json"
+        },
+        {
+          "@id": "urn:voltron:file:tsconfig.base.json"
+        },
+        {
+          "@id": "urn:voltron:file:.github/workflows/ci.yml"
+        },
+        {
+          "@id": "urn:voltron:file:LICENSE"
+        },
+        {
+          "@id": "urn:voltron:file:README.md"
+        },
+        {
+          "@id": "urn:voltron:file:CONTRIBUTING.md"
+        },
+        {
+          "@id": "urn:voltron:file:.changeset/config.json"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/package.json"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/tsconfig.json"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/tsup.config.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/package.json"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/tsconfig.json"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/tsup.config.ts"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "`pnpm install && pnpm build && pnpm test` exits 0; CI workflow file runs lint/typecheck/test/build on Node 20 and 22"
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:2",
+      "name": "Lexical node set, headless editor, block IDs [Tasks 2–3]",
+      "description": "Lexical node set, headless editor, block IDs [Tasks 2–3]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/core/src/nodes"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/src/editor.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/src/ids"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/test/nodes"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/test/ids"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/test/helpers"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Node and ID tests pass, including paste-before-original and the 200-run property test; built core has no React import"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:1"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:3",
+      "name": "Yjs mapping via @lexical/yjs, headless editing, core export surface [Task 4]",
+      "description": "Yjs mapping via @lexical/yjs, headless editing, core export surface [Task 4]",
+      "agent": {
+        "@id": "urn:voltron:lion:blue"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/core/src/yjs"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/src/index.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/test/yjs"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Block IDs survive a Yjs round trip; `readDoc`/`editDoc`/`getTitle` tests pass; `dist/index.d.ts` exports every name in plan Task 4"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:2"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:4",
+      "name": "Persistence adapters, doc registry, sync server [Task 5]",
+      "description": "Persistence adapters, doc registry, sync server [Task 5]",
+      "agent": {
+        "@id": "urn:voltron:lion:blue"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/server/src"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/test/persistence"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/test/docs"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/test/sync/sync.test.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/test/sync/auth.test.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/test/sync/persistence.test.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/test/helpers"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Adapter contract passes for memory and SQLite; auth close codes 4400/4401/4403 observed; restart test reads acked edit"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:3"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:5",
+      "name": "Convergence gate and security review of auth/roles [Task 6]",
+      "description": "Convergence gate and security review of auth/roles [Task 6]",
+      "agent": {
+        "@id": "urn:voltron:lion:yellow"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/core/test/convergence.property.test.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/test/sync/multi-client.test.ts"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Three-peer property test and three-client server test pass; written review lists any trust-boundary issue in `src/sync/**` with severity"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:2"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:3"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:4"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:package.json",
+      "name": "package.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:pnpm-workspace.yaml",
+      "name": "pnpm-workspace.yaml"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:turbo.json",
+      "name": "turbo.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:tsconfig.base.json",
+      "name": "tsconfig.base.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:.github/workflows/ci.yml",
+      "name": ".github/workflows/ci.yml"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:LICENSE",
+      "name": "LICENSE"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:README.md",
+      "name": "README.md"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:CONTRIBUTING.md",
+      "name": "CONTRIBUTING.md"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:.changeset/config.json",
+      "name": ".changeset/config.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/package.json",
+      "name": "packages/core/package.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/tsconfig.json",
+      "name": "packages/core/tsconfig.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/tsup.config.ts",
+      "name": "packages/core/tsup.config.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/package.json",
+      "name": "packages/server/package.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/tsconfig.json",
+      "name": "packages/server/tsconfig.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/tsup.config.ts",
+      "name": "packages/server/tsup.config.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/nodes",
+      "name": "packages/core/src/nodes"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/editor.ts",
+      "name": "packages/core/src/editor.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/ids",
+      "name": "packages/core/src/ids"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/test/nodes",
+      "name": "packages/core/test/nodes"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/test/ids",
+      "name": "packages/core/test/ids"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/test/helpers",
+      "name": "packages/core/test/helpers"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/yjs",
+      "name": "packages/core/src/yjs"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/index.ts",
+      "name": "packages/core/src/index.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/test/yjs",
+      "name": "packages/core/test/yjs"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/src",
+      "name": "packages/server/src"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/test/persistence",
+      "name": "packages/server/test/persistence"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/test/docs",
+      "name": "packages/server/test/docs"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/test/sync/sync.test.ts",
+      "name": "packages/server/test/sync/sync.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/test/sync/auth.test.ts",
+      "name": "packages/server/test/sync/auth.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/test/sync/persistence.test.ts",
+      "name": "packages/server/test/sync/persistence.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/test/helpers",
+      "name": "packages/server/test/helpers"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/test/convergence.property.test.ts",
+      "name": "packages/core/test/convergence.property.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/test/sync/multi-client.test.ts",
+      "name": "packages/server/test/sync/multi-client.test.ts"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:gap:1",
+      "name": "file-scaffolding",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Red Agent"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:gap:2",
+      "name": "code-implementation",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Red Agent"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:gap:3",
+      "name": "data-pipeline (sync protocol, update queue)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Blue Agent"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:gap:4",
+      "name": "database-schema (SQLite adapter)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Blue Agent; additive tables only"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:gap:5",
+      "name": "test-authoring (incl. property tests)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Yellow Agent; fast-check added as dev dependency"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:gap:6",
+      "name": "security-review (auth, roles, docId validation)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Yellow Agent"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:gap:7",
+      "name": "web-research (Lexical headless collab / y-protocols APIs)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Green Agent on demand if `createBinding` or sync functions differ in the pinned Lexical version"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:risk:1",
+      "additionalType": "Risk",
+      "name": "Lexical NodeState (block IDs) not synced by `@lexical/yjs` in the pinned version",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "technical"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "H"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "First Task 4 test checks it; fallback is subclassed block nodes with `__blockId`, same public API"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:risk:2",
+      "additionalType": "Risk",
+      "name": "Lexical is pre-1.0; headless `@lexical/yjs` APIs shift between versions",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "technical"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "Pin one exact version for all Lexical packages; changes confined to `src/yjs/headless.ts`; three-peer property test in Task 6"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:risk:3",
+      "additionalType": "Risk",
+      "name": "Custom server drifts from `y-websocket` client wire format",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "integration"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "Sync tests use the real `y-websocket` provider as client"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:risk:4",
+      "additionalType": "Risk",
+      "name": "`better-sqlite3` native build fails in CI",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "integration"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "L"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "Optional peer dependency on a subpath export; CI on ubuntu-latest prebuilt binaries"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:risk:5",
+      "additionalType": "Risk",
+      "name": "Process crash between applying and persisting an update",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "data-loss"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "H"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "Per-doc write queue, `flush()` before close; restart test in Task 5"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:risk:6",
+      "additionalType": "Risk",
+      "name": "Editor or agent work leaks into Phase 1",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "scope"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "Out-of-scope list in brief; reviewer rejects files outside owned paths"
+        }
+      ]
+    }
+  ]
+}
