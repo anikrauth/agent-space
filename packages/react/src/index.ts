@@ -1,10 +1,12 @@
 export { DocEditor, type DocEditorProps } from "./editor/doc-editor";
+export type { EditorUser } from "./editor/plugins";
+export type { DocEditorRootProps } from "./editor/root";
 export type { EditorHandle } from "./editor/handle";
-export { useDocument } from "./hooks/use-document";
+export { useDocument, type DocumentState } from "./hooks/use-document";
 export { useEditorHandle } from "./hooks/use-editor-handle";
 export { PresenceList } from "./presence/presence-list";
 export { usePresence } from "./presence/use-presence";
-export { AgentspaceProvider } from "./provider/agentspace-provider";
+export { AgentspaceProvider, type AgentspaceProviderProps } from "./provider/agentspace-provider";
 export type { ConnectionStatus } from "./provider/status";
 export type { BlockKind, PresenceUser, TextFormatKey } from "./store/types";
 export { LinkPopover } from "./toolbar/link-popover";

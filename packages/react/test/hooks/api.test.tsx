@@ -1,4 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
+import type {
+  AgentspaceProviderProps,
+  ConnectionStatus,
+  DocEditorRootProps,
+  DocumentState,
+  EditorUser,
+} from "../../src/index";
 
 describe("public API", () => {
   it("public API", async () => {
@@ -12,5 +19,12 @@ describe("public API", () => {
       "useEditorHandle",
       "usePresence",
     ]);
+  });
+
+  it("exports the prop and state types", () => {
+    expectTypeOf<DocEditorRootProps["user"]>().toEqualTypeOf<EditorUser>();
+    expectTypeOf<EditorUser>().toEqualTypeOf<{ id: string; name: string; color: string }>();
+    expectTypeOf<AgentspaceProviderProps["serverUrl"]>().toEqualTypeOf<string>();
+    expectTypeOf<DocumentState["status"]>().toEqualTypeOf<ConnectionStatus>();
   });
 });
