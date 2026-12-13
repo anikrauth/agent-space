@@ -20,12 +20,13 @@ export function useProviderFactory(token: string | null) {
   const mounted = useRef(false);
 
   useEffect(() => {
+    const live = created.current;
     mounted.current = true;
     return () => {
       mounted.current = false;
       setTimeout(() => {
         if (mounted.current) return;
-        for (const { provider, doc } of created.current.splice(0)) {
+        for (const { provider, doc } of live.splice(0)) {
           provider.destroy();
           doc?.destroy();
         }
