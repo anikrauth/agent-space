@@ -1,5 +1,6 @@
 import {
   $applyNodeReplacement,
+  $getDocument,
   DecoratorNode,
   type DOMExportOutput,
   type LexicalNode,
@@ -26,11 +27,11 @@ export class HorizontalRuleNode extends DecoratorNode<null> {
   }
 
   createDOM(): HTMLElement {
-    return document.createElement("hr");
+    return $getDocument().createElement("hr");
   }
 
   exportDOM(): DOMExportOutput {
-    return { element: document.createElement("hr") };
+    return { element: $getDocument().createElement("hr") };
   }
 
   updateDOM(): boolean {

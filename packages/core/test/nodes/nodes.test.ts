@@ -1,13 +1,13 @@
 import { $createParagraphNode, $getRoot, type SerializedEditorState } from "lexical";
 import { describe, expect, it } from "vitest";
+import { createDocEditor } from "../../src/editor";
 import {
   $createHorizontalRuleNode,
   $createImageNode,
   BLOCK_NODE_TYPES,
-  createDocEditor,
   HorizontalRuleNode,
   ImageNode,
-} from "../../src/index";
+} from "../../src/nodes";
 import { fixture } from "./fixture";
 
 describe("node set", () => {

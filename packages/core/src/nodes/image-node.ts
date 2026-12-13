@@ -1,5 +1,6 @@
 import {
   $applyNodeReplacement,
+  $getDocument,
   DecoratorNode,
   type DOMExportOutput,
   type LexicalNode,
@@ -54,11 +55,11 @@ export class ImageNode extends DecoratorNode<null> {
   }
 
   createDOM(): HTMLElement {
-    return document.createElement("img");
+    return $getDocument().createElement("img");
   }
 
   exportDOM(): DOMExportOutput {
-    const element = document.createElement("img");
+    const element = $getDocument().createElement("img");
     element.setAttribute("src", this.__src);
     element.setAttribute("alt", this.__alt);
     if (this.__width !== null) element.setAttribute("width", String(this.__width));
