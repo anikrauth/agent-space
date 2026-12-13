@@ -3,14 +3,17 @@
   "private": true,
   "license": "MIT",
   "packageManager": "pnpm@9.15.9",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "lint": "eslint . --ext .ts",
     "format": "prettier --write .",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "check:packaging": "node scripts/check-packaging.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0",

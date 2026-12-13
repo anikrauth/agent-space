@@ -1,8 +1,9 @@
-import { defineConfig, type Options } from "tsup";
+import { defineConfig } from "tsup";
 
-const shared: Options = { entry: ["src/index.ts"], dts: true, target: "es2022", clean: false };
-
-export default defineConfig([
-  { ...shared, format: ["esm"] },
-  { ...shared, format: ["cjs"], noExternal: [/^lexical$/, /^@lexical\//] },
-]);
+export default defineConfig({
+  entry: ["src/index.ts"],
+  format: ["esm"],
+  dts: true,
+  clean: true,
+  target: "es2022",
+});

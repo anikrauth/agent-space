@@ -38,6 +38,10 @@ importers:
 
   packages/core:
     dependencies:
+      nanoid:
+        specifier: ^3.3.11
+        version: 3.3.20
+    devDependencies:
       '@lexical/code':
         specifier: 0.54.0
         version: 0.54.0(typescript@5.9.3)
@@ -59,25 +63,18 @@ importers:
       '@lexical/yjs':
         specifier: 0.54.0
         version: 0.54.0(typescript@5.9.3)(yjs@13.6.33)
-      lexical:
-        specifier: 0.54.0
-        version: 0.54.0(typescript@5.9.3)
-      nanoid:
-        specifier: ^3.3.11
-        version: 3.3.20
-      yjs:
-        specifier: ^13.6.33
-        version: 13.6.33
-    devDependencies:
       fast-check:
         specifier: ^4.11.0
         version: 4.11.0
+      lexical:
+        specifier: 0.54.0
+        version: 0.54.0(typescript@5.9.3)
+      yjs:
+        specifier: ^13.6.33
+        version: 13.6.33
 
   packages/server:
     dependencies:
-      '@agentspace/core':
-        specifier: workspace:^
-        version: link:../core
       lib0:
         specifier: ^0.2.121
         version: 0.2.121
@@ -87,10 +84,10 @@ importers:
       y-protocols:
         specifier: ^1.0.7
         version: 1.0.7(yjs@13.6.33)
-      yjs:
-        specifier: ^13.6.33
-        version: 13.6.33
     devDependencies:
+      '@agentspace/core':
+        specifier: workspace:^
+        version: link:../core
       '@types/better-sqlite3':
         specifier: ^9.6.0
         version: 9.6.0
@@ -109,6 +106,9 @@ importers:
       y-websocket:
         specifier: ^3.1.0
         version: 3.1.0(yjs@13.6.33)
+      yjs:
+        specifier: ^13.6.33
+        version: 13.6.33
 
 packages:
 
