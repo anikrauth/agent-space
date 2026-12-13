@@ -1,0 +1,64 @@
+import { afterEach, beforeAll, afterAll, describe, expect, it } from "vitest";
+import * as Y from "yjs";
+import { createProviderFactory } from "../../src/provider/provider-factory";
+import type { ConnectionStatus } from "../../src/provider/status";
+import { startTestServer } from "../helpers/server";
+
+let server: Awaited<ReturnType<typeof startTestServer>>;
+const providers: { destroy(): void }[] = [];
+
+beforeAll(async () => {
+  server = await startTestServer();
+});
+
+afterEach(() => {
+  for (const provider of providers.splice(0)) provider.destroy();
+});
+
+afterAll(async () => {
+  await server.close();
+});
+
+function setup(token: string) {
+  const statuses: ConnectionStatus[] = [];
+  const docMap = new Map<string, Y.Doc>();
+  const factory = createProviderFactory({
+    serverUrl: server.url,
+    token,
+    onStatus: (status) => statuses.push(status),
+  });
+  const provider = factory("doc-1", docMap);
+  providers.push(provider);
+  return { statuses, docMap, provider };
+}
+
+const waitFor = async (check: () => boolean, ms = 3000) => {
+  const deadline = Date.now() + ms;
+  while (!check()) {
+    if (Date.now() > deadline) throw new Error("waitFor timed out");
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+};
+
+describe("createProviderFactory", () => {
+  it("registers doc and passes token", () => {
+    const { docMap, provider } = setup("ed1");
+    expect(docMap.get("doc-1")).toBe(provider.doc);
+    expect(provider.url).toContain("/sync");
+    expect(provider.url).toContain("token=ed1");
+  });
+
+  it("reports connected then rejected", async () => {
+    const good = setup("ed1");
+    good.provider.connect();
+    await waitFor(() => good.statuses.some((s) => s.state === "connected"));
+
+    const bad = setup("bad");
+    bad.provider.connect();
+    await waitFor(() => bad.statuses.some((s) => s.state === "rejected"));
+    expect(bad.statuses.at(-1)).toEqual({ state: "rejected", code: 4401 });
+    const seen = bad.statuses.length;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    expect(bad.statuses).toHaveLength(seen);
+  });
+});

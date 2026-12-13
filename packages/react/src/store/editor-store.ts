@@ -1,0 +1,31 @@
+import { createStore, type StoreApi } from "zustand/vanilla";
+import type { EditorStore, LinkPopoverState, ToolbarState } from "./types";
+
+const CLOSED_POPOVER: LinkPopoverState = { open: false, url: "", kind: "link" };
+
+const INITIAL_TOOLBAR: ToolbarState = {
+  block: "paragraph",
+  formats: [],
+  isLink: false,
+  canUndo: false,
+  canRedo: false,
+};
+
+export function createEditorStore(): StoreApi<EditorStore> {
+  return createStore<EditorStore>((set) => ({
+    status: { state: "connecting" },
+    presence: [],
+    title: "",
+    toolbar: INITIAL_TOOLBAR,
+    linkPopover: CLOSED_POPOVER,
+    blockMenuOpen: false,
+    setStatus: (status) => set({ status }),
+    setPresence: (presence) => set({ presence }),
+    setTitle: (title) => set({ title }),
+    setToolbar: (toolbar) => set({ toolbar }),
+    setLinkPopover: (linkPopover) => set({ linkPopover }),
+    setBlockMenuOpen: (blockMenuOpen) => set({ blockMenuOpen }),
+    openLinkPopover: (url, kind = "link") => set({ linkPopover: { open: true, url, kind } }),
+    closeLinkPopover: () => set({ linkPopover: CLOSED_POPOVER }),
+  }));
+}

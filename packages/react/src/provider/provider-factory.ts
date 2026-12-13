@@ -1,0 +1,28 @@
+import { WebsocketProvider } from "y-websocket";
+import * as Y from "yjs";
+import { statusFromClose, type ConnectionStatus } from "./status";
+
+export type ProviderFactoryOptions = {
+  serverUrl: string;
+  token: string;
+  onStatus: (status: ConnectionStatus) => void;
+};
+
+export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFactoryOptions) {
+  return (id: string, docMap: Map<string, Y.Doc>): WebsocketProvider => {
+    const doc = new Y.Doc();
+    docMap.set(id, doc);
+    const provider = new WebsocketProvider(`${serverUrl}/sync`, id, doc, {
+      connect: false,
+      params: { token },
+      disableBc: true,
+    });
+    provider.on("status", ({ status }) => {
+      if (status !== "disconnected") onStatus({ state: status });
+    });
+    provider.on("connection-close", (event) => {
+      onStatus(event ? statusFromClose(event.code) : { state: "disconnected" });
+    });
+    return provider;
+  };
+}
