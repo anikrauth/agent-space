@@ -46,7 +46,22 @@
   },
   "scripts": {
     "build": "tsup",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@agentspace/core": "workspace:^",
+    "lib0": "^0.2.121",
+    "ws": "^8.23.2",
+    "y-protocols": "^1.0.7",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20.19.43",
+    "@types/ws": "^8.18.2",
+    "better-sqlite3": "^12.11.1",
+    "lexical": "0.54.0",
+    "y-websocket": "^3.1.0"
   }
 }
