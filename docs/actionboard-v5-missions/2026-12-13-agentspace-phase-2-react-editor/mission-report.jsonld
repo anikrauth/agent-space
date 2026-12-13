@@ -1,0 +1,189 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Project",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor",
+      "endDate": "2026-12-14",
+      "subjectOf": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:brief"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:plan"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:report"
+        }
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:report",
+      "name": "Mission Report \u2014 Agentspace Phase 2: React Editor",
+      "about": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor"
+      },
+      "datePublished": "2026-12-14",
+      "creator": {
+        "@id": "urn:voltron:lion:main"
+      },
+      "abstract": "7/7 assignments shipped; 4/5 success criteria met, 1 partly met (whole-block undo). Merged via PR #1; CI green on Node 20.19, 22 and e2e.",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:1"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:2"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:3"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:4"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:5"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:6"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:7"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:1",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": "initialState option; server seeds empty docs (46374ae)",
+      "endTime": "2026-12-14"
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:2",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": "@agentspace/react package, y-websocket provider, status, per-editor Zustand store",
+      "endTime": "2026-12-14"
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:3",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": "DocEditor on Lexical CollaborationPlugin, block IDs, styles.css",
+      "endTime": "2026-12-14"
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:4",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": "Toolbar, shortcuts, link/image popover, presence",
+      "endTime": "2026-12-14"
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:5",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": "useDocument/usePresence/useEditorHandle, composable parts, locked exports",
+      "endTime": "2026-12-14"
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:6",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": "Next.js 16 playground, dev sync server, dev-only auth",
+      "endTime": "2026-12-14"
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:7",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": "Playwright suite in 3 browsers + CI e2e job; 99/99 locally, CI green",
+      "endTime": "2026-12-14"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:1",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "Met"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "e2e/collab.spec.ts green in CI"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:2",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "Met"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "e2e/bootstrap.spec.ts green in CI"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:3",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "Partly met"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "text-run undo fixed via deleteFilter; whole-block undo still orphans collaborator text (documented)"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:4",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "Met"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "e2e/access.spec.ts green in CI"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:5",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "Met"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "CI runs 49141506851 and 49144238484 green"
+        }
+      ]
+    }
+  ]
+}
