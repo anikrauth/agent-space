@@ -18,6 +18,7 @@ export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFa
     const provider = new WebsocketProvider(`${serverUrl}/sync`, id, doc, {
       connect: false,
       params: { token },
+      shouldReconnect: (event) => statusFromClose(event.code).state !== "rejected",
       disableBc: true,
     });
     provider.on("status", ({ status }) => {

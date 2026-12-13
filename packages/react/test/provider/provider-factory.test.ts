@@ -64,6 +64,26 @@ describe("createProviderFactory", () => {
   });
 });
 
+describe("rejected is terminal", () => {
+  it("makes no further connection attempt after a 4401 close and keeps the state", async () => {
+    const { statuses, provider } = setup("bad");
+    let attempts = 0;
+    let closes = 0;
+    provider.on("status", ({ status }) => status === "connecting" && attempts++);
+    provider.on("connection-close", () => closes++);
+    provider.connect();
+    await waitFor(() => statuses.some((s) => s.state === "rejected"));
+    const after = { attempts, closes, count: statuses.length };
+
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+
+    expect({ attempts, closes, count: statuses.length }).toEqual(after);
+    expect(statuses.at(-1)).toEqual({ state: "rejected", code: 4401 });
+    expect(provider.shouldConnect).toBe(false);
+    expect(provider.ws).toBeNull();
+  });
+});
+
 describe("connected means synced", () => {
   it("stays connecting from socket open until the first sync, then connects", async () => {
     const log: string[] = [];
