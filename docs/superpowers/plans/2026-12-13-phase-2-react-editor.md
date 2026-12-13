@@ -43,7 +43,7 @@
   - Repeated toolbar and shortcut UI is driven from data arrays (`BLOCK_OPTIONS`, `FORMAT_BUTTONS`, `SHORTCUTS`).
 - Imports: in `packages/*`, use relative paths inside a package and package names across packages. In `apps/playground`, use the `@/` alias.
 - Styling: one stylesheet, `@agentspace/react/styles.css`, using CSS variables prefixed `--as-` (`--as-bg`, `--as-fg`, `--as-muted`, `--as-border`, `--as-accent`, `--as-radius`, `--as-font`). Light is the default. Dark applies under `[data-as-theme="dark"]`, and under `prefers-color-scheme: dark` when `data-as-theme` is absent. Lexical theme class names are prefixed `as-`.
-- Connection status values: `"connecting" | "connected" | "disconnected" | "rejected"`. `rejected` carries the server close code (4400, 4401, 4403 or 4408) and does not reconnect.
+- Connection status values: `"connecting" | "connected" | "disconnected" | "rejected"`. A 4400, 4401 or 4403 close is `rejected`: it carries the server close code and does not reconnect. A 4408 close (auth timeout) is `disconnected` and retries.
 - Out of scope:
   - suggestions, review panel and proposals (Phase 3)
   - `exportMarkdown` (moves to Phase 3, where the agent Markdown dialect is defined)
