@@ -14,7 +14,9 @@ const markerOf = (item: Y.Item): Y.Item | null => {
 };
 
 const contains = (item: Y.Item, id: Y.ID): boolean =>
-  id.client === item.id.client && id.clock >= item.id.clock && id.clock < item.id.clock + item.length;
+  id.client === item.id.client &&
+  id.clock >= item.id.clock &&
+  id.clock < item.id.clock + item.length;
 
 function isOccupied(marker: Y.Item): boolean {
   const run: Y.Item[] = [marker];

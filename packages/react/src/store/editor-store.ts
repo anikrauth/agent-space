@@ -34,6 +34,7 @@ export function createEditorStore(readOnly = false): StoreApi<EditorStore> {
     setToolbar: (toolbar) => set({ toolbar }),
     setLinkPopover: (linkPopover) => set({ linkPopover }),
     setBlockMenuOpen: (blockMenuOpen) => set({ blockMenuOpen }),
+    closeBlockMenu: () => set({ blockMenuOpen: false }),
     openLinkPopover: (url, kind = "link") => set({ linkPopover: { open: true, url, kind } }),
     closeLinkPopover: () => set({ linkPopover: CLOSED_POPOVER }),
   }));

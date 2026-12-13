@@ -1,6 +1,7 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import type { KeyboardEvent } from "react";
+import { useRef, type KeyboardEvent } from "react";
 import { cn } from "../lib/cn";
+import { useDismiss } from "../lib/use-dismiss";
 import { validateImageUrl, validateUrl } from "../lib/validate-url";
 import { useEditorStore } from "../store/context";
 import { applyLink, insertImage } from "./commands";
@@ -12,6 +13,8 @@ export function LinkPopover({ className }: LinkPopoverProps) {
   const popover = useEditorStore((s) => s.linkPopover);
   const setLinkPopover = useEditorStore((s) => s.setLinkPopover);
   const close = useEditorStore((s) => s.closeLinkPopover);
+  const dialog = useRef<HTMLDivElement>(null);
+  useDismiss(dialog, popover.open, close);
   if (!popover.open) return null;
 
   const isImage = popover.kind === "image";
@@ -39,7 +42,7 @@ export function LinkPopover({ className }: LinkPopoverProps) {
   };
 
   return (
-    <div role="dialog" aria-label={label} className={cn("as-link-popover", className)}>
+    <div ref={dialog} role="dialog" aria-label={label} className={cn("as-link-popover", className)}>
       <input
         type="text"
         inputMode="url"

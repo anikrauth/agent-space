@@ -1,34 +1,9 @@
-import { act, cleanup, render } from "@testing-library/react";
-import { useContext, type ReactNode } from "react";
+import { act, cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import type { StoreApi } from "zustand";
 import { DocEditor } from "../../src/editor/doc-editor";
 import { PresenceList } from "../../src/presence/presence-list";
-import { AgentspaceProvider } from "../../src/provider/agentspace-provider";
-import { EditorStoreContext } from "../../src/store/context";
-import type { EditorStore } from "../../src/store/types";
 import { LinkPopover } from "../../src/toolbar/link-popover";
-import { USER } from "../helpers/render";
-
-const pending = () => new Promise<string>(() => undefined);
-
-function StoreProbe({ onStore }: { onStore: (store: StoreApi<EditorStore>) => void }) {
-  onStore(useContext(EditorStoreContext)!);
-  return null;
-}
-
-function renderInRoot(children: ReactNode) {
-  let store: StoreApi<EditorStore> | undefined;
-  const view = render(
-    <AgentspaceProvider serverUrl="ws://127.0.0.1:1" getToken={pending}>
-      <DocEditor.Root docId="class-names" user={USER}>
-        {children}
-        <StoreProbe onStore={(value) => (store = value)} />
-      </DocEditor.Root>
-    </AgentspaceProvider>,
-  );
-  return { ...view, store: () => store! };
-}
+import { renderInRoot } from "../helpers/root";
 
 afterEach(cleanup);
 

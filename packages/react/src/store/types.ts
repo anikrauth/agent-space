@@ -59,6 +59,7 @@ export type EditorStore = {
   setToolbar: (toolbar: ToolbarState) => void;
   setLinkPopover: (linkPopover: LinkPopoverState) => void;
   setBlockMenuOpen: (open: boolean) => void;
+  closeBlockMenu: () => void;
   openLinkPopover: (url: string, kind?: LinkKind) => void;
   closeLinkPopover: () => void;
 };

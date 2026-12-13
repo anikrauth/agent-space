@@ -1,6 +1,8 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { ChevronDown } from "lucide-react";
+import { useRef } from "react";
 import { cn } from "../lib/cn";
+import { useDismiss } from "../lib/use-dismiss";
 import { useEditorStore } from "../store/context";
 import { selectEditable } from "../store/editor-store";
 import { $setBlock } from "./commands";
@@ -12,11 +14,14 @@ export function BlockMenu() {
   const editable = useEditorStore(selectEditable);
   const open = useEditorStore((s) => s.blockMenuOpen);
   const setOpen = useEditorStore((s) => s.setBlockMenuOpen);
+  const close = useEditorStore((s) => s.closeBlockMenu);
+  const container = useRef<HTMLDivElement>(null);
+  useDismiss(container, open, close);
   const current = BLOCK_OPTIONS.find((option) => option.kind === block) ?? BLOCK_OPTIONS[0]!;
   const CurrentIcon = current.icon;
 
   return (
-    <div className="as-block-menu">
+    <div ref={container} className="as-block-menu">
       <button
         type="button"
         className="as-tb-button as-block-trigger"
@@ -41,7 +46,7 @@ export function BlockMenu() {
                 className={cn("as-block-option", kind === block && "as-active")}
                 onClick={() => {
                   editor.update(() => $setBlock(kind));
-                  setOpen(false);
+                  close();
                 }}
               >
                 <Icon size={16} />
