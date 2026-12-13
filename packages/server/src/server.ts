@@ -5,6 +5,8 @@ import { handleConnection } from "./sync/connection";
 import type { AgentspaceServer, ServerOptions } from "./types";
 
 const MAX_PAYLOAD = 64 * 1024 * 1024;
+const MAX_PENDING_BYTES = 1024 * 1024;
+const AUTH_TIMEOUT_MS = 10_000;
 
 export function createServer(opts: ServerOptions): AgentspaceServer {
   const registry = new DocRegistry(opts.persistence, {
@@ -19,9 +21,12 @@ export function createServer(opts: ServerOptions): AgentspaceServer {
       const server = new WebSocketServer({ port: opts.port ?? 0, maxPayload: MAX_PAYLOAD });
       wss = server;
       server.on("connection", (ws, req) => {
-        handleConnection(ws, req, { registry, authenticate: opts.authenticate }).catch(() =>
-          ws.close(1011, "internal error"),
-        );
+        handleConnection(ws, req, {
+          registry,
+          authenticate: opts.authenticate,
+          maxPendingBytes: opts.maxPendingBytes ?? MAX_PENDING_BYTES,
+          authTimeoutMs: opts.authTimeoutMs ?? AUTH_TIMEOUT_MS,
+        }).catch(() => ws.close(1011, "internal error"));
       });
       await new Promise<void>((resolve, reject) => {
         server.once("listening", resolve);

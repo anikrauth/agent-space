@@ -8,6 +8,8 @@ export type ServerOptions = {
   authenticate: (token: string, docId: string) => Promise<User | null>;
   unloadAfterMs?: number;
   compactEvery?: number;
+  maxPendingBytes?: number;
+  authTimeoutMs?: number;
 };
 
 export type AgentspaceServer = {
