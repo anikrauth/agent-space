@@ -63,6 +63,15 @@ describe("initialState", () => {
     expect(adapter.compact).not.toHaveBeenCalled();
   });
 
+  it("empty seed leaves doc empty", async () => {
+    const adapter = spyAdapter();
+    const initialState = vi.fn(async () => new Uint8Array(0));
+    const registry = new DocRegistry(adapter, { ...options, initialState });
+    const doc = await registry.acquire("zero");
+    expect(doc.getText("t").length).toBe(0);
+    expect(adapter.compact).not.toHaveBeenCalled();
+  });
+
   it("seed rejects", async () => {
     const adapter = spyAdapter();
     const seed = seedUpdate();

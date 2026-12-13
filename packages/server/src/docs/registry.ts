@@ -123,7 +123,7 @@ export class DocRegistry {
 
   private async seed(docId: string, entry: Entry): Promise<void> {
     const seed = await this.opts.initialState?.(docId);
-    if (!seed) return;
+    if (!seed || seed.length === 0) return;
     Y.applyUpdate(entry.doc, seed);
     await entry.store.compactNow();
   }
