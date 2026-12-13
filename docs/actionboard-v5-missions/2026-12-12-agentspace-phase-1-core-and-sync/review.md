@@ -115,3 +115,16 @@ Reviewed at the commit after `96d4478`. Paths are relative to `packages/`.
 **Recommendation: ship ESM-only for v1.** Node >= 20.19 and >= 22.12 load ESM from `require()` without a flag, so CJS consumers can still use the package with a single shared lexical. Concretely: drop the CJS tsup target and the `require` export condition, keep `"type": "module"`, and raise `engines.node` to `>=20.19` (the current `>=20` is wrong for `require(esm)` on 20.0 to 20.18). The server's CJS build (`server/package.json` exports) should follow, since it depends on core. If CJS must stay, instead keep `lexical` external and have the CJS entry throw a clear error pointing to ESM or `require(esm)`, because a silently duplicated Lexical is worse than a loud failure.
 
 **F13 (M) Dependency declaration.** `core/package.json` lists `lexical`, every `@lexical/*` (exact `0.54.0`) and `yjs` under `dependencies`. A consumer app on `@lexical/react@0.53` or a different `yjs` gets a nested second copy even with ESM, with the same failure modes as F3 and F9/F10. Move `lexical`, `@lexical/*` that the consumer is likely to share, and `yjs` to `peerDependencies` with a range, keep exact versions in `devDependencies`, and have the server (which already depends on `yjs`) share the same range.
+
+## Resolution
+
+| ID | Commit | Fix |
+|----|--------|-----|
+| F1 | `7ea9844` | Pre-auth buffer capped at 1 MiB total (`maxPendingBytes`) plus the count cap, close 1009; `authTimeoutMs` (default 10 s), close 4408 |
+| F2 | `3af6dba` | A failed `appendUpdate` marks the doc dirty, stops appending, and retries a full-state `compact` with 100 ms doubling backoff capped at 30 s; unload never drops a dirty doc; `close()` rejects if the final compact fails |
+| F3 | `da35869` | ESM-only build, no bundled lexical, `require` export conditions removed, `engines.node` `>=20.19`, `check:packaging` in CI |
+| F12 | the commit containing this section (`fix(server): validate incoming updates before applying`) | Sync step 2 and update messages are decoded with `Y.decodeUpdate` and rejected (close 1007) if any `__type` entry names a type outside `ALLOWED_NODE_TYPES`; a core test keeps the list in step with `createDocEditor()` |
+| F13 | `da35869` | `lexical`, `@lexical/*` (0.54.0) and `yjs` (`^13.6.0`) are peer dependencies of core; `yjs` is a peer of server |
+| F18 | `da35869` | Server reads the title from `meta.title` itself and no longer imports `@agentspace/core` at runtime |
+
+Residual: F12 checks node type names only. Duplicate block IDs, structurally wrong but registered types (for example `text` on an `XmlText`) and pending structs (F22) are still accepted.

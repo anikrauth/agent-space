@@ -3,9 +3,10 @@ import * as encoding from "lib0/encoding";
 import * as awarenessProtocol from "y-protocols/awareness";
 import * as syncProtocol from "y-protocols/sync";
 import { WebSocket } from "ws";
-import type * as Y from "yjs";
+import * as Y from "yjs";
 import type { User } from "../types";
 import type { DocContext } from "./doc-context";
+import { assertValidUpdate } from "./validate-update";
 import {
   awarenessMessage,
   filterAwarenessUpdate,
@@ -64,9 +65,23 @@ export class Session {
       if (decoding.readVarUint(decoder) !== syncProtocol.messageYjsSyncStep1) return;
       syncProtocol.readSyncStep1(decoder, encoder, this.doc);
     } else {
-      syncProtocol.readSyncMessage(decoder, encoder, this.doc, this);
+      this.onEditorSync(decoder, encoder);
     }
     if (encoding.length(encoder) > 1) this.send(encoding.toUint8Array(encoder));
+  }
+
+  private onEditorSync(decoder: decoding.Decoder, encoder: encoding.Encoder): void {
+    const type = decoding.readVarUint(decoder);
+    if (type === syncProtocol.messageYjsSyncStep1) {
+      syncProtocol.readSyncStep1(decoder, encoder, this.doc);
+      return;
+    }
+    if (type !== syncProtocol.messageYjsSyncStep2 && type !== syncProtocol.messageYjsUpdate) {
+      throw new Error("unknown sync message");
+    }
+    const update = decoding.readVarUint8Array(decoder);
+    assertValidUpdate(update);
+    Y.applyUpdate(this.doc, update, this);
   }
 
   private onAwarenessMessage(decoder: decoding.Decoder): void {
