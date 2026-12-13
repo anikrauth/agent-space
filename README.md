@@ -5,3 +5,16 @@ Open-source, plug-and-play workspace where humans and AI agents co-edit document
 See the full specification in [docs/spec.md](docs/spec.md).
 
 ESM only, Node 20.19 or newer. Consumers install `lexical@0.54.0`, the `@lexical/*` packages (code, headless, link, list, rich-text, table, yjs, all at 0.54.0) and `yjs` themselves.
+
+## Run the playground
+
+`apps/playground` is a Next.js app with a local sync server. Open one document in two tabs and edit it as different users.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+This builds the workspace packages, then starts the sync server on `ws://localhost:4100` (override with `AGENTSPACE_PORT`) and Next.js on `http://localhost:3000`. Documents persist in `apps/playground/.data/dev.sqlite`.
+
+Open `http://localhost:3000/doc/welcome?user=ana` and `http://localhost:3000/doc/welcome?user=ben` in two tabs. Switch users with the links above the editor. `viv` is a viewer and cannot edit.
