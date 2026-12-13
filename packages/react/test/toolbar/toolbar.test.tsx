@@ -1,8 +1,9 @@
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { $createParagraphNode, $createTextNode, $getRoot } from "lexical";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { DocEditor } from "../../src/editor/doc-editor";
 import { AgentspaceProvider } from "../../src/provider/agentspace-provider";
+import { formatShortcut } from "../../src/toolbar/format-shortcut";
 import { FORMAT_BUTTONS } from "../../src/toolbar/options";
 import { disconnectAll, paragraphs } from "../helpers/client";
 import { ready, selectWord } from "../helpers/editing";
@@ -20,6 +21,7 @@ beforeAll(async () => {
 afterEach(() => {
   cleanup();
   disconnectAll();
+  vi.restoreAllMocks();
 });
 
 afterAll(async () => {
@@ -34,6 +36,24 @@ const open = async () => {
 };
 
 describe("Toolbar", () => {
+  it("tooltips only advertise bound shortcuts, formatted per platform", async () => {
+    const platform = vi.spyOn(navigator, "platform", "get");
+    platform.mockReturnValue("MacIntel");
+    const mac = await open();
+    expect(mac.getByRole("button", { name: "Bold" }).getAttribute("title")).toBe("Bold (⌘B)");
+    expect(mac.getByRole("button", { name: "Inline code" }).getAttribute("title")).toBe("Inline code");
+    cleanup();
+    platform.mockReturnValue("Win32");
+    const other = await open();
+    expect(other.getByRole("button", { name: "Bold" }).getAttribute("title")).toBe("Bold (Ctrl+B)");
+    expect(other.getByRole("button", { name: "Highlight" }).getAttribute("title")).toBe("Highlight");
+  });
+
+  it("formats shortcut chords", () => {
+    expect(formatShortcut("mod+shift+7", true)).toBe("⌘⇧7");
+    expect(formatShortcut("mod+alt+1", false)).toBe("Ctrl+Alt+1");
+  });
+
   it("toolbar buttons are data-driven", async () => {
     const view = await open();
     const toggles = Array.from(view.container.querySelectorAll("[role=toolbar] button[aria-pressed]"));

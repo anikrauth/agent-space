@@ -5,6 +5,7 @@ import { useContext, useEffect } from "react";
 import { EditorStoreContext } from "../store/context";
 import { OPEN_LINK_POPOVER_COMMAND } from "./link-command";
 import { matchShortcut } from "./match-shortcut";
+import { isApple } from "./platform";
 import { $getSelectedLink } from "./selection-state";
 import { SHORTCUTS } from "./shortcuts";
 
@@ -18,7 +19,7 @@ export function ShortcutsPlugin() {
         editor.registerCommand(
           KEY_DOWN_COMMAND,
           (event) => {
-            const shortcut = SHORTCUTS.find(({ keys }) => matchShortcut(keys, event));
+            const shortcut = SHORTCUTS.find(({ keys }) => matchShortcut(keys, event, isApple()));
             if (!shortcut) return false;
             event.preventDefault();
             shortcut.run(editor);

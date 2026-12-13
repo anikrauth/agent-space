@@ -1,4 +1,4 @@
-import { cleanup, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { SHORTCUTS } from "../../src/toolbar/shortcuts";
 import { disconnectAll, paragraphs } from "../helpers/client";
@@ -65,5 +65,33 @@ describe("shortcuts", () => {
     const view = await open();
     press(view.content(), "mod+alt+5");
     expect(view.content().querySelector("h1, h2, h3")).toBeNull();
+  });
+
+  it("does not intercept AltGr chords", async () => {
+    const view = await open();
+    const event = new KeyboardEvent("keydown", {
+      key: "}",
+      code: "Digit0",
+      ctrlKey: true,
+      altKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    event.getModifierState = (name) => name === "AltGraph";
+    fireEvent(view.content(), event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(view.sink.store!.getState().toolbar.block).toBe("paragraph");
+  });
+
+  it("letter shortcuts match by key, not physical code", async () => {
+    const view = await open();
+    press(view.content(), "mod+k", "KeyT");
+    expect(view.sink.store!.getState().linkPopover.open).toBe(true);
+  });
+
+  it("letter shortcuts do not match by physical code", async () => {
+    const view = await open();
+    fireEvent.keyDown(view.content(), { key: "y", code: "KeyK", ctrlKey: true, metaKey: true });
+    expect(view.sink.store!.getState().linkPopover.open).toBe(false);
   });
 });

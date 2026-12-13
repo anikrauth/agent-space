@@ -20,13 +20,13 @@ export function selectWord(editor: LexicalEditor, collapsed = false): void {
   });
 }
 
-export function press(element: Element, keys: string): void {
+export function press(element: Element, keys: string, code?: string): void {
   const parts = keys.split("+");
   const key = parts[parts.length - 1]!;
-  const code = /^\d$/.test(key) ? `Digit${key}` : `Key${key.toUpperCase()}`;
+  const keyCode = code ?? (/^\d$/.test(key) ? `Digit${key}` : `Key${key.toUpperCase()}`);
   fireEvent.keyDown(element, {
     key,
-    code,
+    code: keyCode,
     metaKey: parts.includes("mod"),
     ctrlKey: parts.includes("mod"),
     altKey: parts.includes("alt"),

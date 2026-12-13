@@ -5,6 +5,7 @@ import { PresenceList } from "../presence/presence-list";
 import { useEditorStore } from "../store/context";
 import { BlockMenu } from "./block-menu";
 import { toggleFormat } from "./commands";
+import { withShortcut } from "./format-shortcut";
 import { insertHandlers } from "./insert-handlers";
 import { FORMAT_BUTTONS, INSERT_ACTIONS } from "./options";
 import { ToolbarButton } from "./toolbar-button";
@@ -29,7 +30,7 @@ export function Toolbar() {
             key={format}
             label={label}
             icon={icon}
-            title={`${label} (${shortcut})`}
+            title={withShortcut(label, shortcut)}
             pressed={toolbar.formats.includes(format)}
             onClick={() => toggleFormat(editor, format)}
           />

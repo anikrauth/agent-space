@@ -43,9 +43,9 @@ export const FORMAT_BUTTONS: ReadonlyArray<{
   { format: "bold", label: "Bold", icon: Bold, shortcut: "mod+b" },
   { format: "italic", label: "Italic", icon: Italic, shortcut: "mod+i" },
   { format: "underline", label: "Underline", icon: Underline, shortcut: "mod+u" },
-  { format: "strikethrough", label: "Strikethrough", icon: Strikethrough, shortcut: "mod+shift+x" },
-  { format: "code", label: "Inline code", icon: Code, shortcut: "mod+e" },
-  { format: "highlight", label: "Highlight", icon: Highlighter, shortcut: "mod+shift+h" },
+  { format: "strikethrough", label: "Strikethrough", icon: Strikethrough, shortcut: "" },
+  { format: "code", label: "Inline code", icon: Code, shortcut: "" },
+  { format: "highlight", label: "Highlight", icon: Highlighter, shortcut: "" },
 ];
 
 export const INSERT_ACTIONS: ReadonlyArray<{
