@@ -1,6 +1,7 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { REDO_COMMAND, UNDO_COMMAND } from "lexical";
 import { Redo2, Undo2 } from "lucide-react";
+import { cn } from "../lib/cn";
 import { PresenceList } from "../presence/presence-list";
 import { useEditorStore } from "../store/context";
 import { BlockMenu } from "./block-menu";
@@ -10,7 +11,9 @@ import { insertHandlers } from "./insert-handlers";
 import { FORMAT_BUTTONS, INSERT_ACTIONS } from "./options";
 import { ToolbarButton } from "./toolbar-button";
 
-export function Toolbar() {
+export type ToolbarProps = { className?: string };
+
+export function Toolbar({ className }: ToolbarProps) {
   const [editor] = useLexicalComposerContext();
   const toolbar = useEditorStore((s) => s.toolbar);
   const openLinkPopover = useEditorStore((s) => s.openLinkPopover);
@@ -20,7 +23,7 @@ export function Toolbar() {
     <div
       role="toolbar"
       aria-label="Formatting"
-      className="as-toolbar"
+      className={cn("as-toolbar", className)}
       onMouseDown={(event) => event.preventDefault()}
     >
       <BlockMenu />

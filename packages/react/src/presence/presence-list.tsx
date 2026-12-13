@@ -1,9 +1,12 @@
+import { cn } from "../lib/cn";
 import { usePresence } from "./use-presence";
 
-export function PresenceList() {
+export type PresenceListProps = { className?: string };
+
+export function PresenceList({ className }: PresenceListProps) {
   const users = usePresence();
   return (
-    <ul className="as-presence" aria-label="Collaborators">
+    <ul className={cn("as-presence", className)} aria-label="Collaborators">
       {users.map(({ clientId, name, color }) => (
         <li
           key={clientId}
