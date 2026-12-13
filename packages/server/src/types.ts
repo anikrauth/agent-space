@@ -6,6 +6,7 @@ export type ServerOptions = {
   port?: number;
   persistence: PersistenceAdapter;
   authenticate: (token: string, docId: string) => Promise<User | null>;
+  initialState?: (docId: string) => Promise<Uint8Array | null>;
   unloadAfterMs?: number;
   compactEvery?: number;
   maxPendingBytes?: number;

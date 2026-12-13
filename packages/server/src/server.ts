@@ -12,6 +12,7 @@ export function createServer(opts: ServerOptions): AgentspaceServer {
   const registry = new DocRegistry(opts.persistence, {
     unloadAfterMs: opts.unloadAfterMs ?? 60_000,
     compactEvery: opts.compactEvery ?? 500,
+    initialState: opts.initialState,
   });
   let wss: WebSocketServer | null = null;
 
