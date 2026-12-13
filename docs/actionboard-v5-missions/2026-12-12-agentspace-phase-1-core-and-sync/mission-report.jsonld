@@ -1,0 +1,184 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Project",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync",
+      "endDate": "2026-12-13",
+      "subjectOf": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:brief"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:plan"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:report"
+        }
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:report",
+      "name": "Mission Report — Agentspace Phase 1: Core and Sync",
+      "about": {
+        "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync"
+      },
+      "datePublished": "2026-12-13",
+      "creator": {
+        "@id": "urn:voltron:lion:main"
+      },
+      "abstract": "5/5 assignments completed; 5/5 success criteria met (criterion 5 amended to ESM-only). 66 tests; CI green on Node 20.19 and 22. 3 High review findings fixed; Medium/Low deferred.",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:1"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:2"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:3"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:4"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:5"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:1",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "outcome",
+        "description": "Shipped in 0ee65ee: pnpm/Turborepo monorepo, TS strict, Vitest, CI, MIT license."
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:2",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "outcome",
+        "description": "Shipped in 534dfbc, 8d6d841, 2d63b24: Lexical 0.54.0 node set, headless editor, NodeState block IDs with keeper rule; property test green."
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:3",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "outcome",
+        "description": "Shipped in 6035b69: headless Lexical over scratch Y.Doc; NodeState syncs via @lexical/yjs; async createYDoc/readDoc/editDoc."
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:4",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "outcome",
+        "description": "Shipped in 96d4478; hardened in da35869, 7ea9844, 3af6dba, 350070c: adapters, registry, sync, auth roles, byte-capped pre-auth buffer, gap-free append recovery, update validation."
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:assignment:5",
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "outcome",
+        "description": "Shipped in fb78bd4: three-peer and three-client convergence tests green; review.md with 22 findings (3 H fixed)."
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:1",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "met",
+          "value": true
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "server/test/sync/sync.test.ts passed in CI run 49097770073"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:2",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "met",
+          "value": true
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "core/test/ids/ids.property.test.ts (200 runs) passed in CI"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:3",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "met",
+          "value": true
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "convergence.property.test.ts and multi-client.test.ts passed in CI and 3 uncached local runs"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:4",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "met",
+          "value": true
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "persistence.test.ts and F2 fault-injection tests passed in CI"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-1-core-and-sync:criterion:5",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "met",
+          "value": true
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "evidence",
+          "value": "CI jobs check (20.19) and check (22) green; ESM + d.ts + check:packaging (CJS dropped by user decision)"
+        }
+      ]
+    }
+  ]
+}
