@@ -15,6 +15,7 @@ export default defineConfig({
     "@lexical/markdown",
     "@lexical/react",
     "@lexical/rich-text",
+    "@lexical/selection",
     "@lexical/table",
     "@lexical/utils",
     "@lexical/yjs",

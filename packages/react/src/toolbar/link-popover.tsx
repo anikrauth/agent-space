@@ -1,0 +1,54 @@
+import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
+import type { KeyboardEvent } from "react";
+import { validateImageUrl, validateUrl } from "../lib/validate-url";
+import { useEditorStore } from "../store/context";
+import { applyLink, insertImage } from "./commands";
+
+export function LinkPopover() {
+  const [editor] = useLexicalComposerContext();
+  const popover = useEditorStore((s) => s.linkPopover);
+  const setLinkPopover = useEditorStore((s) => s.setLinkPopover);
+  const close = useEditorStore((s) => s.closeLinkPopover);
+  if (!popover.open) return null;
+
+  const isImage = popover.kind === "image";
+  const label = isImage ? "Image URL" : "Link URL";
+  const { url } = popover;
+  const invalid = url !== "" && !(isImage ? validateImageUrl(url) : validateUrl(url));
+
+  const submit = () => {
+    if (invalid || (isImage && url === "")) return;
+    if (isImage) insertImage(editor, { src: url, alt: "" });
+    else applyLink(editor, url === "" ? null : url);
+    close();
+    editor.focus();
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      submit();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+      editor.focus();
+    }
+  };
+
+  return (
+    <div role="dialog" aria-label={label} className="as-link-popover">
+      <input
+        type="text"
+        inputMode="url"
+        className="as-link-input"
+        aria-label={label}
+        aria-invalid={invalid}
+        placeholder={isImage ? "https://example.com/image.png" : "https://example.com"}
+        value={url}
+        autoFocus
+        onChange={(event) => setLinkPopover({ ...popover, url: event.target.value })}
+        onKeyDown={onKeyDown}
+      />
+    </div>
+  );
+}

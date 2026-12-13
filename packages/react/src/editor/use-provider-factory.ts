@@ -1,6 +1,8 @@
 import type { Provider } from "@lexical/yjs";
 import { useEffect, useMemo, useRef } from "react";
+import type { WebsocketProvider } from "y-websocket";
 import type * as Y from "yjs";
+import { watchPresence } from "../presence/watch-presence";
 import { useAgentspaceConfig } from "../provider/config";
 import { createProviderFactory, type DestroyableProvider } from "../provider/provider-factory";
 import { useEditorStore } from "../store/context";
@@ -10,6 +12,7 @@ type Created = { provider: DestroyableProvider; doc: Y.Doc | undefined };
 export function useProviderFactory(token: string | null) {
   const { serverUrl } = useAgentspaceConfig();
   const setStatus = useEditorStore((s) => s.setStatus);
+  const setPresence = useEditorStore((s) => s.setPresence);
   const created = useRef<Created[]>([]);
   const mounted = useRef(false);
 
@@ -32,8 +35,9 @@ export function useProviderFactory(token: string | null) {
     const factory = createProviderFactory({ serverUrl, token, onStatus: setStatus });
     return (id: string, docMap: Map<string, Y.Doc>): Provider => {
       const provider = factory(id, docMap);
+      watchPresence(provider as unknown as WebsocketProvider, setPresence);
       created.current.push({ provider, doc: docMap.get(id) });
       return provider;
     };
-  }, [serverUrl, token, setStatus]);
+  }, [serverUrl, token, setStatus, setPresence]);
 }

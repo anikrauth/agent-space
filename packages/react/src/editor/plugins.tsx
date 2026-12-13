@@ -10,6 +10,10 @@ import { TabIndentationPlugin } from "@lexical/react/LexicalTabIndentationPlugin
 import { TablePlugin } from "@lexical/react/LexicalTablePlugin";
 import { TRANSFORMERS } from "@lexical/markdown";
 import { useContext } from "react";
+import { validateUrl } from "../lib/validate-url";
+import { LinkPopover } from "../toolbar/link-popover";
+import { ShortcutsPlugin } from "../toolbar/shortcuts-plugin";
+import { ToolbarStatePlugin } from "../toolbar/toolbar-state-plugin";
 import { BlockIdsPlugin } from "./block-ids-plugin";
 import { CursorsContext } from "./cursors-context";
 import { EditorStatePlugin } from "./editor-state-plugin";
@@ -25,16 +29,6 @@ type EditorPluginsProps = {
   readOnly: boolean;
   onReady?: (handle: EditorHandle) => void;
 };
-
-const SAFE_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
-
-export function validateUrl(url: string): boolean {
-  try {
-    return SAFE_PROTOCOLS.has(new URL(url).protocol);
-  } catch {
-    return false;
-  }
-}
 
 export function EditorPlugins({ docId, user, readOnly, onReady }: EditorPluginsProps) {
   const cursorsRef = useContext(CursorsContext);
@@ -62,6 +56,9 @@ export function EditorPlugins({ docId, user, readOnly, onReady }: EditorPluginsP
       )}
       <BlockIdsPlugin />
       <EditorStatePlugin readOnly={readOnly} onReady={onReady} />
+      <ToolbarStatePlugin />
+      <ShortcutsPlugin />
+      <LinkPopover />
     </>
   );
 }

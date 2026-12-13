@@ -4,6 +4,7 @@ export { AgentspaceProvider, type AgentspaceProviderProps } from "./provider/age
 export { useAgentspaceConfig, type AgentspaceConfig } from "./provider/config";
 export { createProviderFactory, type ProviderFactoryOptions } from "./provider/provider-factory";
 export { statusFromClose, type ConnectionStatus } from "./provider/status";
+export { usePresence } from "./presence/use-presence";
 export { createEditorStore } from "./store/editor-store";
 export { EditorStoreContext, useEditorStore } from "./store/context";
 export type {

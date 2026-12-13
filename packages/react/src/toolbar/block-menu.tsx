@@ -1,0 +1,53 @@
+import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
+import { ChevronDown } from "lucide-react";
+import { cn } from "../lib/cn";
+import { useEditorStore } from "../store/context";
+import { $setBlock } from "./commands";
+import { BLOCK_OPTIONS } from "./options";
+
+export function BlockMenu() {
+  const [editor] = useLexicalComposerContext();
+  const block = useEditorStore((s) => s.toolbar.block);
+  const open = useEditorStore((s) => s.blockMenuOpen);
+  const setOpen = useEditorStore((s) => s.setBlockMenuOpen);
+  const current = BLOCK_OPTIONS.find((option) => option.kind === block) ?? BLOCK_OPTIONS[0]!;
+  const CurrentIcon = current.icon;
+
+  return (
+    <div className="as-block-menu">
+      <button
+        type="button"
+        className="as-tb-button as-block-trigger"
+        aria-label={`Block type: ${current.label}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <CurrentIcon size={16} />
+        <span>{current.label}</span>
+        <ChevronDown size={14} />
+      </button>
+      {open && (
+        <ul role="listbox" aria-label="Block type" className="as-block-list">
+          {BLOCK_OPTIONS.map(({ kind, label, icon: Icon }) => (
+            <li key={kind} role="presentation">
+              <button
+                type="button"
+                role="option"
+                aria-selected={kind === block}
+                className={cn("as-block-option", kind === block && "as-active")}
+                onClick={() => {
+                  editor.update(() => $setBlock(kind));
+                  setOpen(false);
+                }}
+              >
+                <Icon size={16} />
+                {label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

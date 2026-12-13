@@ -18,6 +18,23 @@ export async function connect(url: string, docId: string, token = "ed2"): Promis
   return ydoc;
 }
 
+export async function connectPresence(
+  url: string,
+  docId: string,
+  state: { name: string; color: string },
+  token = "ed2",
+): Promise<WebsocketProvider> {
+  const provider = new WebsocketProvider(`${url}/sync`, docId, new Y.Doc(), {
+    WebSocketPolyfill: WebSocket as unknown as typeof globalThis.WebSocket,
+    params: { token },
+    disableBc: true,
+  });
+  open.add(provider);
+  provider.awareness.setLocalState(state);
+  await new Promise((resolve) => provider.once("sync", resolve));
+  return provider;
+}
+
 export function disconnectAll(): void {
   for (const provider of open) provider.destroy();
   open.clear();
