@@ -31,7 +31,7 @@ function RootForDoc({ docId, user, readOnly = false, className, onReady, childre
     nodes: [...DOC_NODES],
     theme,
     editorState: null,
-    editable: !readOnly,
+    editable: false,
     onError,
   };
 

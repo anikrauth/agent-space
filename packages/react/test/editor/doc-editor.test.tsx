@@ -1,5 +1,6 @@
 import { editDoc, isBlockId } from "@agentspace/core";
 import { cleanup, render, waitFor } from "@testing-library/react";
+import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { $createParagraphNode, $createTextNode, $getRoot } from "lexical";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { DocEditor } from "../../src/editor/doc-editor";
@@ -24,6 +25,12 @@ afterEach(() => {
 afterAll(async () => {
   await server.close();
 });
+
+function EditableProbe({ seen }: { seen: boolean[] }) {
+  const [editor] = useLexicalComposerContext();
+  seen.push(editor.isEditable());
+  return null;
+}
 
 const appendParagraph = (value: string) => () => {
   $getRoot().append($createParagraphNode().append($createTextNode(value)));
@@ -107,5 +114,17 @@ describe("DocEditor", () => {
     });
     await waitFor(() => expect(view.sink.status).toEqual({ state: "rejected", code: 4401 }));
     expect(view.content().getAttribute("contenteditable")).toBe("false");
+  });
+
+  it("starts not editable before the first sync", () => {
+    const seen: boolean[] = [];
+    render(
+      <AgentspaceProvider serverUrl={server.url} getToken={() => new Promise(() => undefined)}>
+        <DocEditor.Root docId={nextDoc()} user={USER}>
+          <EditableProbe seen={seen} />
+        </DocEditor.Root>
+      </AgentspaceProvider>,
+    );
+    expect(seen[0]).toBe(false);
   });
 });
