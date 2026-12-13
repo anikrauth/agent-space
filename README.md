@@ -4,7 +4,7 @@ Open-source, plug-and-play workspace where humans and AI agents co-edit document
 
 See the full specification in [docs/spec.md](docs/spec.md).
 
-ESM only, Node 20.19 or newer. Consumers install `lexical@0.54.0`, the `@lexical/*` packages (code, headless, link, list, rich-text, table, yjs, all at 0.54.0) and `yjs` themselves.
+ESM only, Node 20.19 or newer. Consumers install the peer dependencies themselves: `react` and `react-dom` (18.3 or newer), `yjs`, `lexical@0.54.0` and the `@lexical/*` packages code, headless, link, list, markdown, react, rich-text, selection, table, utils and yjs, all at exactly 0.54.0. See [packages/react/README.md](packages/react/README.md) for the editor's install steps, stylesheet import and Next.js setup.
 
 ## Run the playground
 
