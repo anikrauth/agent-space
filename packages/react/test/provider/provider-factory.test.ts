@@ -85,3 +85,39 @@ describe("connected means synced", () => {
     expect(log.slice(0, log.indexOf("socket:connected")).includes("status:connected")).toBe(false);
   });
 });
+
+describe("reconnect", () => {
+  it("goes disconnected then connecting, and connects again only after its sync", async () => {
+    const log: string[] = [];
+    const factory = createProviderFactory({
+      serverUrl: server.url,
+      token: "ed1",
+      onStatus: (status) => log.push(`status:${status.state}`),
+    });
+    const provider = factory("doc-reconnect", new Map()) as unknown as WebsocketProvider;
+    providers.push(provider);
+    provider.on("status", ({ status }) => status === "connected" && log.push("socket:open"));
+    provider.on("sync", (synced) => log.push(synced ? "sync:true" : "sync:false"));
+    provider.connect();
+    await waitFor(() => log.includes("status:connected"));
+
+    provider.ws!.close();
+    await waitFor(() => log.filter((entry) => entry === "status:connected").length === 2);
+
+    const statuses = log.filter((entry) => entry.startsWith("status:"));
+    expect(statuses).toEqual([
+      "status:connecting",
+      "status:connected",
+      "status:disconnected",
+      "status:connecting",
+      "status:connected",
+    ]);
+    const secondOpen = log.lastIndexOf("socket:open");
+    expect(secondOpen).toBeGreaterThan(log.indexOf("status:disconnected"));
+    expect(log.indexOf("status:connected", secondOpen)).toBeGreaterThan(secondOpen);
+    expect(log.slice(log.indexOf("status:disconnected"), secondOpen)).not.toContain(
+      "status:connected",
+    );
+    expect(log).toContain("sync:false");
+  });
+});
