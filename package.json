@@ -7,10 +7,11 @@
     "node": ">=20.19"
   },
   "scripts": {
+    "dev": "turbo run dev --filter=playground...",
     "build": "turbo run build",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
-    "lint": "eslint . --ext .ts",
+    "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write .",
     "changeset": "changeset",
     "check:packaging": "node scripts/check-packaging.mjs"
@@ -20,10 +21,25 @@
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",
     "eslint": "^8.57.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
     "prettier": "^3.3.0",
     "tsup": "^8.3.0",
     "turbo": "^2.3.0",
     "typescript": "^5.6.0",
     "vitest": "^3.0.0"
+  },
+  "pnpm": {
+    "packageExtensions": {
+      "@lexical/react": {
+        "peerDependencies": {
+          "@types/react": "*"
+        },
+        "peerDependenciesMeta": {
+          "@types/react": {
+            "optional": true
+          }
+        }
+      }
+    }
   }
 }

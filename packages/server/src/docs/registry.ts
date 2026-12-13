@@ -12,7 +12,11 @@ type Entry = {
   unloading: Promise<void> | null;
 };
 
-export type RegistryOptions = { unloadAfterMs: number; compactEvery: number };
+export type RegistryOptions = {
+  unloadAfterMs: number;
+  compactEvery: number;
+  initialState?: (docId: string) => Promise<Uint8Array | null>;
+};
 
 export class DocRegistry {
   private readonly entries = new Map<string, Entry>();
@@ -112,8 +116,16 @@ export class DocRegistry {
   private async load(docId: string, entry: Entry): Promise<Y.Doc> {
     const stored = await this.adapter.load(docId);
     if (stored) Y.applyUpdate(entry.doc, stored);
+    else await this.seed(docId, entry);
     entry.doc.on("update", (update: Uint8Array) => entry.store.push(update));
     return entry.doc;
+  }
+
+  private async seed(docId: string, entry: Entry): Promise<void> {
+    const seed = await this.opts.initialState?.(docId);
+    if (!seed || seed.length === 0) return;
+    Y.applyUpdate(entry.doc, seed);
+    await entry.store.compactNow();
   }
 
   private unload(docId: string, entry: Entry): Promise<void> {

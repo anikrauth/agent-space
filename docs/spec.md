@@ -283,26 +283,25 @@ Agent presence: while a proposal is being applied, the server sets an awareness 
     docId="doc_123"
     user={{ id: "u_1", name: "Ana", color: "#3b82f6" }}
     toolbar="default"
-    reviewPanel="side"
     readOnly={false}
     onReady={(handle) => {}}
   />
 </AgentspaceProvider>
 ```
 
-Hooks:
+Hooks take no `docId`. They read the nearest `DocEditor.Root` and must be used inside it.
 
 | Hook | Returns |
 |---|---|
-| `useDocument(docId)` | `{ status, title, ydoc }` |
-| `useProposals(docId)` | Proposal list + `accept`, `reject`, `acceptAll`, `rejectAll` |
-| `useProposalEvents(docId, cb)` | Subscribe to proposal create/resolve |
-| `usePresence(docId)` | Connected users and agents |
-| `useEditorHandle()` | Imperative API: `focus`, `exportMarkdown`, `scrollToBlock` |
+| `useDocument()` | `{ status, title, ydoc }`. `status.state` is `connecting`, `connected`, `disconnected` or `rejected` (with `code`). `connected` means the first sync has completed. A 4400, 4401 or 4403 close is `rejected` and does not reconnect; a 4408 close (auth timeout) is `disconnected` and retries. |
+| `usePresence()` | Connected users and agents |
+| `useEditorHandle()` | Imperative API: `focus`, `scrollToBlock`, `getBlockIds`. Returns `null` until the first sync. |
+
+Phase 3 adds `useProposals()` (proposal list plus `accept`, `reject`, `acceptAll`, `rejectAll`), `useProposalEvents(cb)` (subscribe to proposal create/resolve), `exportMarkdown` on the editor handle and the `reviewPanel` prop.
 
 Styling: plain CSS with CSS variables (`--as-bg`, `--as-accent`, `--as-suggest-insert`…). Light and dark themes. No Tailwind requirement for consumers. A `className` prop on every exported component.
 
-Headless option: `<DocEditor.Root>`, `<DocEditor.Content>`, `<DocEditor.Toolbar>`, `<DocEditor.ReviewPanel>` for custom layouts.
+Headless option: `<DocEditor.Root>`, `<DocEditor.Content>`, `<DocEditor.Toolbar>` for custom layouts (`<DocEditor.ReviewPanel>` arrives in Phase 3).
 
 ### 9.1 Next.js
 
@@ -328,9 +327,12 @@ createServer({
   port: 4100,
   persistence: postgresAdapter({ url: process.env.DATABASE_URL }),
   authenticate: async (token, docId) => ({ id: "u_1", name: "Ana", role: "editor" }),
+  initialState: async (docId) => null,
   onProposalResolved: async (event) => {},
 }).listen();
 ```
+
+`initialState(docId)` is optional. It returns an encoded Yjs update used to seed a document the first time it is loaded, or `null` for an empty document.
 
 ### 10.1 Sync
 

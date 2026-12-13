@@ -1,0 +1,306 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Project",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor",
+      "name": "Agentspace Phase 2: React Editor",
+      "description": "Ship a collaborative React document editor that apps embed in React or Next.js, with a playground proving two browsers co-edit live.",
+      "identifier": "agentspace-phase-2-react-editor",
+      "startDate": "2026-12-13",
+      "subjectOf": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:brief"
+        }
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:brief",
+      "name": "Mission Brief — Agentspace Phase 2: React Editor",
+      "about": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor"
+      },
+      "datePublished": "2026-12-13",
+      "creator": {
+        "@id": "urn:voltron:lion:main"
+      },
+      "abstract": "Ship a collaborative React document editor that apps embed in React or Next.js, with a playground proving two browsers co-edit live."
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:main",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Black Agent",
+      "description": "Mission commander. Plans, delegates, gates, reports."
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:1",
+      "name": "Server-side seeding of new documents (`initialState`).",
+      "description": "Server-side seeding of new documents (`initialState`).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:2",
+      "name": "`@agentspace/react`: provider, connection status, per-editor Zustand store.",
+      "description": "`@agentspace/react`: provider, connection status, per-editor Zustand store.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:3",
+      "name": "`<DocEditor/>` on Lexical with real-time sync, block IDs, read-only mode, themes",
+      "description": "`<DocEditor/>` on Lexical with real-time sync, block IDs, read-only mode, themes and styles.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:4",
+      "name": "Toolbar, keyboard shortcuts, link popover, presence list.",
+      "description": "Toolbar, keyboard shortcuts, link popover, presence list.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:5",
+      "name": "Hooks and composable editor parts with a locked public API.",
+      "description": "Hooks and composable editor parts with a locked public API.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:6",
+      "name": "Next.js playground with a dev sync server and three test users.",
+      "description": "Next.js playground with a dev sync server and three test users.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:7",
+      "name": "Playwright end-to-end tests in Chromium, Firefox and WebKit, run in CI.",
+      "description": "Playwright end-to-end tests in Chromium, Firefox and WebKit, run in CI.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope",
+      "name": "Scope",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:4"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:5"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:6"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:scope:7"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope:1",
+      "name": "Suggestions, review panel and proposals (Phase 3).",
+      "description": "Suggestions, review panel and proposals (Phase 3).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope:2",
+      "name": "`exportMarkdown` (Phase 3).",
+      "description": "`exportMarkdown` (Phase 3).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope:3",
+      "name": "Image upload, resizing and selection UI.",
+      "description": "Image upload, resizing and selection UI.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope:4",
+      "name": "Code syntax highlighting, comments, Vue/Svelte bindings.",
+      "description": "Code syntax highlighting, comments, Vue/Svelte bindings.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope",
+      "name": "Out of Scope",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:out-of-scope:4"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:1",
+      "name": "Two browsers co-edit a doc with live cursors — checked by `e2e/collab.spec.ts` i",
+      "description": "Two browsers co-edit a doc with live cursors — checked by `e2e/collab.spec.ts` in all 3 browsers.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:2",
+      "name": "Two browsers opening a new doc at once see exactly one block — checked by `e2e/b",
+      "description": "Two browsers opening a new doc at once see exactly one block — checked by `e2e/bootstrap.spec.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:3",
+      "name": "Undo reverts only the local user's edits — checked by `e2e/undo.spec.ts`.",
+      "description": "Undo reverts only the local user's edits — checked by `e2e/undo.spec.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:4",
+      "name": "Viewer, rejected-token and server-down states behave as specified — checked by `",
+      "description": "Viewer, rejected-token and server-down states behave as specified — checked by `e2e/access.spec.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:5",
+      "name": "CI jobs `check (20.19)`, `check (22)` and `e2e` are green, and `@agentspace/reac",
+      "description": "CI jobs `check (20.19)`, `check (22)` and `e2e` are green, and `@agentspace/react` exports exactly the Task 5 API — checked by the CI run and `test/hooks/api.test.tsx`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:success-criteria"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:success-criteria",
+      "name": "Success Criteria",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:4"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:criterion:5"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraint:1",
+      "name": "Lexical 0.54.0 exactly; no ProseMirror; no HistoryPlugin; `shouldBootstrap` alwa",
+      "description": "Lexical 0.54.0 exactly; no ProseMirror; no HistoryPlugin; `shouldBootstrap` always false.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraint:2",
+      "name": "ESM only with a `\"use client\"` banner; React ≥18.3 peer.",
+      "description": "ESM only with a `\"use client\"` banner; React ≥18.3 peer.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraint:3",
+      "name": "User React standards: ≤150 lines per file, no comments, `cn()`/clsx, per-editor ",
+      "description": "User React standards: ≤150 lines per file, no comments, `cn()`/clsx, per-editor Zustand store with selectors, semantic HTML, data-driven toolbar.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraint:4",
+      "name": "Work happens on branch `phase-2-react-editor` in a separate worktree; merging to",
+      "description": "Work happens on branch `phase-2-react-editor` in a separate worktree; merging to main needs the user's approval.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraints"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraints",
+      "name": "Constraints",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraint:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraint:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraint:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:constraint:4"
+        }
+      ]
+    }
+  ]
+}

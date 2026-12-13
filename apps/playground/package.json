@@ -1,0 +1,47 @@
+{
+  "name": "playground",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n sync,web \"tsx server/dev-server.ts\" \"next dev\"",
+    "build": "next build",
+    "build:test": "cross-env NEXT_PUBLIC_AGENTSPACE_TEST=1 next build",
+    "start:test": "pnpm run build:test && concurrently -k -n sync,web \"cross-env AGENTSPACE_TEMP_DB=1 tsx server/dev-server.ts\" \"next start -p 3100\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p e2e/tsconfig.json --noEmit",
+    "e2e": "playwright test",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@agentspace/core": "workspace:^",
+    "@agentspace/react": "workspace:^",
+    "@agentspace/server": "workspace:^",
+    "@lexical/code": "0.54.0",
+    "@lexical/link": "0.54.0",
+    "@lexical/list": "0.54.0",
+    "@lexical/markdown": "0.54.0",
+    "@lexical/react": "0.54.0",
+    "@lexical/rich-text": "0.54.0",
+    "@lexical/selection": "0.54.0",
+    "@lexical/table": "0.54.0",
+    "@lexical/utils": "0.54.0",
+    "@lexical/yjs": "0.54.0",
+    "better-sqlite3": "^12.11.1",
+    "clsx": "^2.1.1",
+    "lexical": "0.54.0",
+    "next": "^16.5.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.6.0"
+  }
+}

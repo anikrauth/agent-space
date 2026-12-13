@@ -1,0 +1,18 @@
+import { Toolbar } from "../toolbar/toolbar";
+import { Content } from "./content";
+import { Root, type DocEditorRootProps } from "./root";
+
+export type DocEditorProps = Omit<DocEditorRootProps, "children"> & {
+  toolbar?: "default" | "none";
+};
+
+function DocEditorComponent({ toolbar = "default", ...props }: DocEditorProps) {
+  return (
+    <Root {...props}>
+      {toolbar === "default" && <Toolbar />}
+      <Content />
+    </Root>
+  );
+}
+
+export const DocEditor = Object.assign(DocEditorComponent, { Root, Content, Toolbar });

@@ -1,0 +1,751 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Project",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor",
+      "member": [
+        {
+          "@id": "urn:voltron:lion:blue"
+        },
+        {
+          "@id": "urn:voltron:lion:red"
+        },
+        {
+          "@id": "urn:voltron:lion:yellow"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:brief"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:plan"
+        }
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:plan",
+      "name": "Mission Plan — Agentspace Phase 2: React Editor",
+      "about": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-react-editor"
+      },
+      "datePublished": "2026-12-13",
+      "creator": {
+        "@id": "urn:voltron:lion:main"
+      },
+      "abstract": "7 assignments, subagent-driven with per-task review. Approved by user.",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:1"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:2"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:3"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:4"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:5"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:6"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:7"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:blue",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Blue Agent",
+      "description": "Data and integrations specialist.",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "specialty",
+        "value": "data-integrations"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:red",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Red Agent",
+      "description": "Rapid execution specialist. Writes code, scaffolds features.",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "specialty",
+        "value": "rapid-execution"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:yellow",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Yellow Agent",
+      "description": "Quality and defense specialist.",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "specialty",
+        "value": "quality-defense"
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:1",
+      "name": "Server-side document seeding [Task 1]",
+      "description": "Server-side document seeding [Task 1]",
+      "agent": {
+        "@id": "urn:voltron:lion:blue"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/server/src/types.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/src/docs"
+        },
+        {
+          "@id": "urn:voltron:file:packages/server/test/docs/initial-state.test.ts"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "20 parallel acquires seed once; server dist has no lexical import"
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:2",
+      "name": "React package, provider, status, store [Task 2]",
+      "description": "React package, provider, status, store [Task 2]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/package.json"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/tsup.config.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/provider"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/store"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/lib"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/provider"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/store"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/helpers/server.ts"
+        },
+        {
+          "@id": "urn:voltron:file:scripts/check-packaging.mjs"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Bad token yields rejected 4401 with no reconnect; dist starts with \"use client\""
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:1"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:3",
+      "name": "DocEditor with sync, block IDs, styles [Task 3]",
+      "description": "DocEditor with sync, block IDs, styles [Task 3]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/src/editor"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/styles.css"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/src/nodes/image-node.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/editor"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/helpers/render.tsx"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Server edits appear in the DOM; switching docId shows no content from the old doc"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:2"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:4",
+      "name": "Toolbar, shortcuts, link popover, presence [Task 4]",
+      "description": "Toolbar, shortcuts, link popover, presence [Task 4]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/src/toolbar"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/presence"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/toolbar"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/presence"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Toolbar is data-driven; javascript: links rejected; presence shows remote user"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:3"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:5",
+      "name": "Hooks, composable parts, public API [Task 5]",
+      "description": "Hooks, composable parts, public API [Task 5]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/src/hooks"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/index.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/hooks"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Export list test passes; build, typecheck, lint, packaging all pass"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:4"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:6",
+      "name": "Next.js playground [Task 6]",
+      "description": "Next.js playground [Task 6]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:apps/playground/app"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/components"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/lib"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/server"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/package.json"
+        },
+        {
+          "@id": "urn:voltron:file:docs/spec.md"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "`next build` succeeds; manual two-tab co-edit recorded"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:5"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:7",
+      "name": "Playwright suite and CI job [Task 7]",
+      "description": "Playwright suite and CI job [Task 7]",
+      "agent": {
+        "@id": "urn:voltron:lion:yellow"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:apps/playground/e2e"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/playwright.config.ts"
+        },
+        {
+          "@id": "urn:voltron:file:.github/workflows/ci.yml"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "All specs pass in 3 browsers, 3 runs; CI e2e job green"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-react-editor:assignment:6"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/src/types.ts",
+      "name": "packages/server/src/types.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/src/docs",
+      "name": "packages/server/src/docs"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/server/test/docs/initial-state.test.ts",
+      "name": "packages/server/test/docs/initial-state.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/package.json",
+      "name": "packages/react/package.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/tsup.config.ts",
+      "name": "packages/react/tsup.config.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/provider",
+      "name": "packages/react/src/provider"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/store",
+      "name": "packages/react/src/store"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/lib",
+      "name": "packages/react/src/lib"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/provider",
+      "name": "packages/react/test/provider"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/store",
+      "name": "packages/react/test/store"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/helpers/server.ts",
+      "name": "packages/react/test/helpers/server.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:scripts/check-packaging.mjs",
+      "name": "scripts/check-packaging.mjs"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/editor",
+      "name": "packages/react/src/editor"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/styles.css",
+      "name": "packages/react/src/styles.css"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/nodes/image-node.ts",
+      "name": "packages/core/src/nodes/image-node.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/editor",
+      "name": "packages/react/test/editor"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/helpers/render.tsx",
+      "name": "packages/react/test/helpers/render.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/toolbar",
+      "name": "packages/react/src/toolbar"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/presence",
+      "name": "packages/react/src/presence"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/toolbar",
+      "name": "packages/react/test/toolbar"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/presence",
+      "name": "packages/react/test/presence"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/hooks",
+      "name": "packages/react/src/hooks"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/index.ts",
+      "name": "packages/react/src/index.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/hooks",
+      "name": "packages/react/test/hooks"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/app",
+      "name": "apps/playground/app"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/components",
+      "name": "apps/playground/components"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/lib",
+      "name": "apps/playground/lib"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/server",
+      "name": "apps/playground/server"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/package.json",
+      "name": "apps/playground/package.json"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:docs/spec.md",
+      "name": "docs/spec.md"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/e2e",
+      "name": "apps/playground/e2e"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/playwright.config.ts",
+      "name": "apps/playground/playwright.config.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:.github/workflows/ci.yml",
+      "name": ".github/workflows/ci.yml"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:gap:1",
+      "name": "code-implementation (React, Lexical)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Red Agent"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:gap:2",
+      "name": "api-integration (y-websocket provider)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Red/Blue Agent"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:gap:3",
+      "name": "test-authoring (Vitest, Playwright)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Yellow Agent; browsers installed via Playwright"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:gap:4",
+      "name": "web-research (Lexical 0.54 React APIs)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "APIs checked from the published 0.54.0 package before planning"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:gap:5",
+      "name": "live-browser-action",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "use-existing-skill:webapp-testing"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Optional manual check of the playground in Task 6"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:risk:1",
+      "additionalType": "Risk",
+      "name": "Two clients bootstrap an empty doc and duplicate the first block",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "technical"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "H"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "`shouldBootstrap=false` plus server `initialState`; bootstrap e2e test"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:risk:2",
+      "additionalType": "Risk",
+      "name": "Lexical collab behaves differently in Firefox or WebKit",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "technical"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "E2E runs in all 3 browsers; Lexical-only bugs become `fixme` with an upstream link"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:risk:3",
+      "additionalType": "Risk",
+      "name": "Next.js SSR imports the DOM-only editor",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "integration"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "`\"use client\"` banner plus `dynamic(..., { ssr: false })`; `next build` gate"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:risk:4",
+      "additionalType": "Risk",
+      "name": "Phase 3 features (suggestions, markdown export) leak in",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "scope"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "Out-of-scope list; task reviews check for extras"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:risk:5",
+      "additionalType": "Risk",
+      "name": "E2E tests are flaky on timing",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "technical"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "3 local runs; 1 CI retry with traces"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-react-editor:risk:6",
+      "additionalType": "Risk",
+      "name": "Switching docs writes old content into the new doc",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "data-loss"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "H"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "Root keyed by docId; unit and e2e navigation tests"
+        }
+      ]
+    }
+  ]
+}

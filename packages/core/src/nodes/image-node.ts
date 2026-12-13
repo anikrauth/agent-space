@@ -55,19 +55,29 @@ export class ImageNode extends DecoratorNode<null> {
   }
 
   createDOM(): HTMLElement {
-    return $getDocument().createElement("img");
+    const element = $getDocument().createElement("img");
+    this.writeAttrs(element);
+    return element;
   }
 
   exportDOM(): DOMExportOutput {
     const element = $getDocument().createElement("img");
-    element.setAttribute("src", this.__src);
-    element.setAttribute("alt", this.__alt);
-    if (this.__width !== null) element.setAttribute("width", String(this.__width));
+    this.writeAttrs(element);
     return { element };
   }
 
-  updateDOM(): boolean {
+  updateDOM(prev: ImageNode, dom: HTMLElement): boolean {
+    if (prev.__src !== this.__src || prev.__alt !== this.__alt || prev.__width !== this.__width) {
+      this.writeAttrs(dom);
+    }
     return false;
+  }
+
+  private writeAttrs(element: HTMLElement): void {
+    element.setAttribute("src", this.__src);
+    element.setAttribute("alt", this.__alt);
+    if (this.__width === null) element.removeAttribute("width");
+    else element.setAttribute("width", String(this.__width));
   }
 
   getSrc(): string {
