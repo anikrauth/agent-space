@@ -1,3 +1,4 @@
+import type { Provider } from "@lexical/yjs";
 import { WebsocketProvider } from "y-websocket";
 import * as Y from "yjs";
 import { statusFromClose, type ConnectionStatus } from "./status";
@@ -9,7 +10,7 @@ export type ProviderFactoryOptions = {
 };
 
 export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFactoryOptions) {
-  return (id: string, docMap: Map<string, Y.Doc>): WebsocketProvider => {
+  return (id: string, docMap: Map<string, Y.Doc>): Provider => {
     const doc = new Y.Doc();
     docMap.set(id, doc);
     const provider = new WebsocketProvider(`${serverUrl}/sync`, id, doc, {
@@ -23,6 +24,6 @@ export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFa
     provider.on("connection-close", (event) => {
       onStatus(event ? statusFromClose(event.code) : { state: "disconnected" });
     });
-    return provider;
+    return provider as unknown as Provider;
   };
 }

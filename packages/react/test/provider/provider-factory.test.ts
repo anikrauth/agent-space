@@ -1,4 +1,5 @@
 import { afterEach, beforeAll, afterAll, describe, expect, it } from "vitest";
+import type { WebsocketProvider } from "y-websocket";
 import * as Y from "yjs";
 import { createProviderFactory } from "../../src/provider/provider-factory";
 import type { ConnectionStatus } from "../../src/provider/status";
@@ -27,7 +28,7 @@ function setup(token: string) {
     token,
     onStatus: (status) => statuses.push(status),
   });
-  const provider = factory("doc-1", docMap);
+  const provider = factory("doc-1", docMap) as unknown as WebsocketProvider;
   providers.push(provider);
   return { statuses, docMap, provider };
 }
