@@ -1,3 +1,5 @@
+import type * as Y from "yjs";
+import type { EditorHandle } from "../editor/handle";
 import type { ConnectionStatus } from "../provider/status";
 
 export type BlockKind =
@@ -42,12 +44,16 @@ export type EditorStore = {
   status: ConnectionStatus;
   presence: PresenceUser[];
   title: string;
+  ydoc: Y.Doc | null;
+  handle: EditorHandle | null;
   toolbar: ToolbarState;
   linkPopover: LinkPopoverState;
   blockMenuOpen: boolean;
   setStatus: (status: ConnectionStatus) => void;
   setPresence: (presence: PresenceUser[]) => void;
   setTitle: (title: string) => void;
+  setYdoc: (ydoc: Y.Doc | null) => void;
+  setHandle: (handle: EditorHandle | null) => void;
   setToolbar: (toolbar: ToolbarState) => void;
   setLinkPopover: (linkPopover: LinkPopoverState) => void;
   setBlockMenuOpen: (open: boolean) => void;

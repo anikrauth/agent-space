@@ -21,7 +21,10 @@ export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFa
       disableBc: true,
     });
     provider.on("status", ({ status }) => {
-      if (status !== "disconnected") onStatus({ state: status });
+      if (status === "connecting") onStatus({ state: status });
+    });
+    provider.on("sync", (synced) => {
+      if (synced) onStatus({ state: "connected" });
     });
     provider.on("connection-close", (event) => {
       onStatus(event ? statusFromClose(event.code) : { state: "disconnected" });

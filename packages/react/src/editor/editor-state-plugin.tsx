@@ -11,6 +11,7 @@ type EditorStatePluginProps = {
 export function EditorStatePlugin({ readOnly, onReady }: EditorStatePluginProps) {
   const [editor] = useLexicalComposerContext();
   const connected = useEditorStore((s) => s.status.state === "connected");
+  const setHandle = useEditorStore((s) => s.setHandle);
   const ready = useRef(false);
   const editable = !readOnly && connected;
 
@@ -19,8 +20,10 @@ export function EditorStatePlugin({ readOnly, onReady }: EditorStatePluginProps)
   useEffect(() => {
     if (!connected || ready.current) return;
     ready.current = true;
-    onReady?.(createEditorHandle(editor));
-  }, [editor, connected, onReady]);
+    const handle = createEditorHandle(editor);
+    setHandle(handle);
+    onReady?.(handle);
+  }, [editor, connected, onReady, setHandle]);
 
   return null;
 }

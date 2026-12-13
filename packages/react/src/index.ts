@@ -1,18 +1,10 @@
 export { DocEditor, type DocEditorProps } from "./editor/doc-editor";
 export type { EditorHandle } from "./editor/handle";
-export { AgentspaceProvider, type AgentspaceProviderProps } from "./provider/agentspace-provider";
-export { useAgentspaceConfig, type AgentspaceConfig } from "./provider/config";
-export { createProviderFactory, type ProviderFactoryOptions } from "./provider/provider-factory";
-export { statusFromClose, type ConnectionStatus } from "./provider/status";
+export { useDocument } from "./hooks/use-document";
+export { useEditorHandle } from "./hooks/use-editor-handle";
+export { PresenceList } from "./presence/presence-list";
 export { usePresence } from "./presence/use-presence";
-export { createEditorStore } from "./store/editor-store";
-export { EditorStoreContext, useEditorStore } from "./store/context";
-export type {
-  BlockKind,
-  EditorStore,
-  LinkKind,
-  LinkPopoverState,
-  PresenceUser,
-  TextFormatKey,
-  ToolbarState,
-} from "./store/types";
+export { AgentspaceProvider } from "./provider/agentspace-provider";
+export type { ConnectionStatus } from "./provider/status";
+export type { BlockKind, PresenceUser, TextFormatKey } from "./store/types";
+export { LinkPopover } from "./toolbar/link-popover";

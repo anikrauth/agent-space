@@ -63,3 +63,25 @@ describe("createProviderFactory", () => {
     expect(bad.statuses).toHaveLength(seen);
   });
 });
+
+describe("connected means synced", () => {
+  it("stays connecting from socket open until the first sync, then connects", async () => {
+    const log: string[] = [];
+    const docMap = new Map<string, Y.Doc>();
+    const factory = createProviderFactory({
+      serverUrl: server.url,
+      token: "ed1",
+      onStatus: (status) => log.push(`status:${status.state}`),
+    });
+    const provider = factory("doc-sync", docMap) as unknown as WebsocketProvider;
+    providers.push(provider);
+    provider.on("status", ({ status }) => log.push(`socket:${status}`));
+    provider.on("sync", (synced) => synced && log.push("sync"));
+    provider.connect();
+    await waitFor(() => log.includes("status:connected"));
+    expect(log.indexOf("socket:connected")).toBeLessThan(log.indexOf("status:connected"));
+    expect(log.filter((entry) => entry === "status:connected")).toHaveLength(1);
+    expect(log.indexOf("status:connected")).toBeLessThanOrEqual(log.indexOf("sync"));
+    expect(log.slice(0, log.indexOf("socket:connected")).includes("status:connected")).toBe(false);
+  });
+});
