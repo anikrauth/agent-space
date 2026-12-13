@@ -7,8 +7,9 @@
     "dev": "concurrently -k -n sync,web \"tsx server/dev-server.ts\" \"next dev\"",
     "build": "next build",
     "build:test": "cross-env NEXT_PUBLIC_AGENTSPACE_TEST=1 next build",
-    "start:test": "pnpm run build:test && concurrently -k -n sync,web \"cross-env AGENTSPACE_TEMP_DB=1 tsx server/dev-server.ts\" \"next start\"",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "start:test": "pnpm run build:test && concurrently -k -n sync,web \"cross-env AGENTSPACE_TEMP_DB=1 tsx server/dev-server.ts\" \"next start -p 3100\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p e2e/tsconfig.json --noEmit",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@agentspace/core": "workspace:^",
@@ -33,6 +34,7 @@
     "yjs": "^13.6.33"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/node": "^20.19.43",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

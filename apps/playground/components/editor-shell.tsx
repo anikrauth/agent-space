@@ -10,9 +10,9 @@ const DocView = dynamic(() => import("@/components/doc-view"), {
   loading: () => <p className="status">Loading editor</p>,
 });
 
-type EditorShellProps = { docId: string; userId?: string };
+type EditorShellProps = { docId: string; userId?: string; sync?: string };
 
-export function EditorShell({ docId, userId }: EditorShellProps) {
+export function EditorShell({ docId, userId, sync }: EditorShellProps) {
   const user = findUser(userId);
   return (
     <main className="shell">
@@ -22,7 +22,7 @@ export function EditorShell({ docId, userId }: EditorShellProps) {
         </h1>
         <UserPicker docId={docId} activeId={user.id} />
       </header>
-      <DocView key={`${docId}:${user.id}`} docId={docId} userId={user.id} />
+      <DocView key={`${docId}:${user.id}`} docId={docId} userId={user.id} sync={sync} />
     </main>
   );
 }

@@ -3,19 +3,18 @@
 import { AgentspaceProvider, DocEditor, PresenceList } from "@agentspace/react";
 import { DocTitle } from "@/components/doc-title";
 import { StatusBadge } from "@/components/status-badge";
-import { SERVER_URL } from "@/lib/config";
+import { resolveServerUrl } from "@/lib/config";
 import { exposeTestHook } from "@/lib/test-hook";
-import { tokenGetters } from "@/lib/tokens";
+import { tokenGetter } from "@/lib/tokens";
 import { findUser } from "@/lib/users";
 
-type DocViewProps = { docId: string; userId: string };
+type DocViewProps = { docId: string; userId: string; sync?: string };
 
-export default function DocView({ docId, userId }: DocViewProps) {
+export default function DocView({ docId, userId, sync }: DocViewProps) {
   const { id, name, color, role } = findUser(userId);
-  const getToken = tokenGetters[id] as () => Promise<string>;
 
   return (
-    <AgentspaceProvider serverUrl={SERVER_URL} getToken={getToken}>
+    <AgentspaceProvider serverUrl={resolveServerUrl(sync ?? null)} getToken={tokenGetter(id)}>
       <DocEditor.Root
         docId={docId}
         user={{ id, name, color }}

@@ -11,8 +11,9 @@ import * as Y from "yjs";
 import { USERS } from "../lib/users";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const filename =
-  process.env.AGENTSPACE_TEMP_DB === "1"
+const filename = process.env.AGENTSPACE_DB
+  ? process.env.AGENTSPACE_DB
+  : process.env.AGENTSPACE_TEMP_DB === "1"
     ? join(mkdtempSync(join(tmpdir(), "agentspace-")), "test.sqlite")
     : join(root, ".data", "dev.sqlite");
 mkdirSync(dirname(filename), { recursive: true });

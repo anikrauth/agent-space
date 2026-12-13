@@ -1,5 +1,10 @@
-import { USERS } from "@/lib/users";
+const getters = new Map<string, () => Promise<string>>();
 
-export const tokenGetters = Object.fromEntries(
-  USERS.map((user) => [user.id, () => Promise.resolve(user.id)]),
-) as Record<string, () => Promise<string>>;
+export const tokenGetter = (userId: string) => {
+  let getter = getters.get(userId);
+  if (!getter) {
+    getter = () => Promise.resolve(userId);
+    getters.set(userId, getter);
+  }
+  return getter;
+};

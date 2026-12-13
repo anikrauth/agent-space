@@ -15,4 +15,9 @@ export const USERS: PlaygroundUser[] = [
 
 export const DEFAULT_USER = USERS[0] as PlaygroundUser;
 
-export const findUser = (id: string | undefined) => USERS.find((u) => u.id === id) ?? DEFAULT_USER;
+const GUEST_COLOR = "#6b7280";
+
+export const findUser = (id: string | undefined): PlaygroundUser => {
+  if (!id) return DEFAULT_USER;
+  return USERS.find((u) => u.id === id) ?? { id, name: id, color: GUEST_COLOR, role: "viewer" };
+};
