@@ -10,15 +10,40 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
-  "files": ["dist"],
-  "engines": { "node": ">=20" },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsup",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@lexical/code": "0.54.0",
+    "@lexical/headless": "0.54.0",
+    "@lexical/link": "0.54.0",
+    "@lexical/list": "0.54.0",
+    "@lexical/rich-text": "0.54.0",
+    "@lexical/table": "0.54.0",
+    "@lexical/yjs": "0.54.0",
+    "lexical": "0.54.0",
+    "nanoid": "^3.3.11",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0"
   }
 }
