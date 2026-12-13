@@ -20,3 +20,7 @@ This builds the workspace packages, then starts the sync server on `ws://localho
 Open `http://localhost:3000/doc/welcome?user=ana` and `http://localhost:3000/doc/welcome?user=ben` in two tabs. Switch users with the links above the editor. `viv` is a viewer and cannot edit.
 
 The playground's auth is for development only: the token is the user id and there is no real authentication, so do not copy it into production.
+
+## Known limitations
+
+- **Collaborative undo can still remove a collaborator's text when it undoes a new block.** Undo is per user, but it reverts Yjs insertions, not intentions. If Ana presses Enter to create a paragraph (or list item, or any other block) and Ben types into it before Ana undoes, Ana's undo removes the block and Ben's text with it, for both users. `@agentspace/react` guards the narrower case of a text run: when Ana's undo would remove a text node that Ben typed into, the node is kept, Ana's characters are removed and Ben's survive with the node's formatting. The guard relies on the `@lexical/yjs` v1 document layout (a `Y.Map` marker embedded before each text node's characters) and is pinned by unit tests against `@lexical/yjs@0.54.0`.

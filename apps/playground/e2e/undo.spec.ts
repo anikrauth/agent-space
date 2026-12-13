@@ -1,16 +1,17 @@
-// Ana's undo deletes the text-node marker she created, orphaning Ben's characters typed after it; closest upstream report (not identical): https://github.com/meta/lexical/issues/6614
 import { content, MOD, newDocId, typeText, waitEditable } from "./helpers/doc";
+import { tool } from "./helpers/pair";
 import { expect, test, type OpenDoc } from "./fixtures/test";
 
-const KNOWN_BUG =
-  "upstream @lexical/yjs: Ana's undo orphans Ben's text typed into the text node Ana created; no exact upstream issue found, closest https://github.com/meta/lexical/issues/6614";
-
-async function typedPair(open: OpenDoc, seed: boolean) {
+async function openBoth(open: OpenDoc) {
   const docId = newDocId("undo");
   const ana = await open({ docId, user: "ana" });
   const ben = await open({ docId, user: "ben" });
   await Promise.all([waitEditable(ana), waitEditable(ben)]);
+  return { ana, ben };
+}
 
+async function typedPair(open: OpenDoc, seed: boolean) {
+  const { ana, ben } = await openBoth(open);
   if (seed) {
     await typeText(ben, "base ");
     await expect(content(ana)).toContainText("base");
@@ -35,12 +36,15 @@ test("undo removes Ana's text on both pages", async ({ open }) => {
 
 test("undo keeps the collaborator's text (Ana created the text node)", async ({ open }) => {
   const { ana, ben } = await typedPair(open, false);
-  test.fail(true, KNOWN_BUG);
 
   await ana.keyboard.press(`${MOD}+z`);
 
   await expect(content(ana)).toHaveText("B1", { timeout: 3_000 });
   await expect(content(ben)).toHaveText("B1", { timeout: 3_000 });
+
+  await typeText(ben, "C2");
+  await expect(content(ben)).toHaveText("B1C2");
+  await expect(content(ana)).toHaveText("B1C2");
 });
 
 test("undo keeps the collaborator's text (Ben created the text node)", async ({ open }) => {
@@ -52,5 +56,25 @@ test("undo keeps the collaborator's text (Ben created the text node)", async ({ 
     await expect(content(page)).toContainText("base");
     await expect(content(page)).toContainText("B1");
     await expect(content(page)).not.toContainText("A1");
+  }
+});
+
+test("undo of Ana's bold on Ben's text un-bolds it and keeps the text", async ({ open }) => {
+  const { ana, ben } = await openBoth(open);
+  await typeText(ben, "plain words");
+  await expect(content(ana)).toHaveText("plain words");
+  await typeText(ana, "");
+  for (let i = 0; i < "words".length; i++) await ana.keyboard.press("Shift+ArrowLeft");
+
+  await tool(ana, "Bold").click();
+  for (const page of [ana, ben]) {
+    await expect(content(page).locator(".as-text-bold")).toHaveText("words");
+  }
+
+  await ana.keyboard.press(`${MOD}+z`);
+
+  for (const page of [ana, ben]) {
+    await expect(content(page).locator(".as-text-bold")).toHaveCount(0);
+    await expect(content(page)).toHaveText("plain words");
   }
 });

@@ -2,6 +2,7 @@ import type { Provider } from "@lexical/yjs";
 import { WebsocketProvider } from "y-websocket";
 import * as Y from "yjs";
 import { statusFromClose, type ConnectionStatus } from "./status";
+import { registerUndoFilter } from "./undo-filter";
 
 export type ProviderFactoryOptions = {
   serverUrl: string;
@@ -15,6 +16,7 @@ export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFa
   return (id: string, docMap: Map<string, Y.Doc>): DestroyableProvider => {
     const doc = new Y.Doc();
     docMap.set(id, doc);
+    registerUndoFilter(doc);
     const provider = new WebsocketProvider(`${serverUrl}/sync`, id, doc, {
       connect: false,
       params: { token },

@@ -49,6 +49,14 @@ describe("createProviderFactory", () => {
     expect(provider.url).toContain("token=ed1");
   });
 
+  it("installs the undo filter on the doc it creates", () => {
+    const { provider } = setup("ed1");
+    const undoManager = new Y.UndoManager(provider.doc.getText("t"));
+    const initial = undoManager.deleteFilter;
+    provider.doc.transact(() => undefined, undoManager);
+    expect(undoManager.deleteFilter).not.toBe(initial);
+  });
+
   it("reports connected then rejected", async () => {
     const good = setup("ed1");
     good.provider.connect();
