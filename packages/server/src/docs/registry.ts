@@ -1,12 +1,13 @@
 import * as Y from "yjs";
 import type { PersistenceAdapter } from "../persistence/types";
+import { DocStore, RETRY_CAP_MS, RETRY_START_MS } from "./doc-store";
 
 type Entry = {
   doc: Y.Doc;
   ready: Promise<Y.Doc>;
+  store: DocStore;
   refs: number;
-  pending: number;
-  queue: Promise<void>;
+  unloadRetryMs: number;
   timer: ReturnType<typeof setTimeout> | null;
   unloading: Promise<void> | null;
 };
@@ -50,30 +51,42 @@ export class DocRegistry {
     if (entry.refs === 0) this.scheduleUnload(docId, entry);
   }
 
-  private scheduleUnload(docId: string, entry: Entry): void {
+  private scheduleUnload(docId: string, entry: Entry, delayMs = this.opts.unloadAfterMs): void {
     if (entry.timer || entry.unloading) return;
-    entry.timer = setTimeout(() => void this.unload(docId, entry), this.opts.unloadAfterMs);
+    entry.timer = setTimeout(() => void this.unload(docId, entry), delayMs);
   }
 
   async flush(): Promise<void> {
     let snapshot: Promise<void>[];
     do {
-      snapshot = [...this.entries.values()].map((e) => e.queue);
+      snapshot = [...this.entries.values()].map((e) => e.store.tail);
       await Promise.all(snapshot);
-    } while ([...this.entries.values()].some((e, i) => e.queue !== snapshot[i]));
+    } while ([...this.entries.values()].some((e, i) => e.store.tail !== snapshot[i]));
   }
 
   async close({ compact = true }: { compact?: boolean } = {}): Promise<void> {
     this.closed = true;
     const entries = [...this.entries.entries()];
     await Promise.all(entries.map(([, e]) => e.ready.catch(() => undefined)));
+    const failed: string[] = [];
+    let cause: unknown;
     for (const [docId, entry] of entries) {
       if (entry.timer) clearTimeout(entry.timer);
-      await entry.queue;
-      if (compact) await this.adapter.compact(docId, Y.encodeStateAsUpdate(entry.doc));
+      entry.timer = null;
+      entry.store.dispose();
+      try {
+        await (compact ? entry.store.compactNow() : entry.store.tail);
+      } catch (error) {
+        failed.push(docId);
+        cause = error;
+        continue;
+      }
       entry.doc.destroy();
+      this.entries.delete(docId);
     }
-    this.entries.clear();
+    if (failed.length > 0) {
+      throw new Error(`final compaction failed for ${failed.length} doc(s): ${failed.join(", ")}`, { cause });
+    }
   }
 
   private open(docId: string): Entry {
@@ -81,9 +94,9 @@ export class DocRegistry {
     const entry: Entry = {
       doc,
       ready: Promise.resolve(doc),
+      store: new DocStore(this.adapter, docId, doc, this.opts.compactEvery),
       refs: 0,
-      pending: 0,
-      queue: Promise.resolve(),
+      unloadRetryMs: RETRY_START_MS,
       timer: null,
       unloading: null,
     };
@@ -99,35 +112,23 @@ export class DocRegistry {
   private async load(docId: string, entry: Entry): Promise<Y.Doc> {
     const stored = await this.adapter.load(docId);
     if (stored) Y.applyUpdate(entry.doc, stored);
-    entry.doc.on("update", (update: Uint8Array) => this.persist(docId, entry, update));
+    entry.doc.on("update", (update: Uint8Array) => entry.store.push(update));
     return entry.doc;
-  }
-
-  private persist(docId: string, entry: Entry, update: Uint8Array): void {
-    this.enqueue(entry, () => this.adapter.appendUpdate(docId, update));
-    if (++entry.pending < this.opts.compactEvery) return;
-    entry.pending = 0;
-    const snapshot = Y.encodeStateAsUpdate(entry.doc);
-    this.enqueue(entry, () => this.adapter.compact(docId, snapshot));
-  }
-
-  private enqueue(entry: Entry, task: () => Promise<void>): void {
-    entry.queue = entry.queue.then(task).catch((error) => {
-      console.error("[agentspace] persistence failure", error);
-    });
   }
 
   private unload(docId: string, entry: Entry): Promise<void> {
     entry.timer = null;
     entry.unloading = (async () => {
-      await entry.queue;
-      await this.adapter.compact(docId, Y.encodeStateAsUpdate(entry.doc));
+      await entry.store.compactNow();
+      entry.store.dispose();
       entry.doc.destroy();
       this.entries.delete(docId);
     })().catch((error) => {
       console.error("[agentspace] unload failure", error);
       entry.unloading = null;
-      if (entry.refs === 0) this.scheduleUnload(docId, entry);
+      const delay = Math.min(entry.unloadRetryMs, this.opts.unloadAfterMs);
+      entry.unloadRetryMs = Math.min(entry.unloadRetryMs * 2, RETRY_CAP_MS);
+      if (entry.refs === 0) this.scheduleUnload(docId, entry, delay);
     });
     return entry.unloading;
   }
