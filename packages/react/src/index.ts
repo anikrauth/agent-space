@@ -1,3 +1,5 @@
+export { DocEditor, type DocEditorProps } from "./editor/doc-editor";
+export type { EditorHandle } from "./editor/handle";
 export { AgentspaceProvider, type AgentspaceProviderProps } from "./provider/agentspace-provider";
 export { useAgentspaceConfig, type AgentspaceConfig } from "./provider/config";
 export { createProviderFactory, type ProviderFactoryOptions } from "./provider/provider-factory";

@@ -10,15 +10,19 @@ const USERS: Record<string, User> = {
   view: { id: "u3", name: "Viewer", role: "viewer" },
 };
 
+type Seed = SerializedEditorState | ((docId: string) => SerializedEditorState | undefined);
+
 export async function startTestServer(
-  opts: { seed?: SerializedEditorState } = {},
+  opts: { seed?: Seed } = {},
 ): Promise<{ url: string; close(): Promise<void>; server: AgentspaceServer }> {
-  const seed = opts.seed;
+  const { seed } = opts;
   const server = createServer({
     persistence: memoryAdapter(),
     authenticate: async (token) => USERS[token] ?? null,
-    initialState: async () =>
-      seed ? Y.encodeStateAsUpdate(await createYDoc({ content: seed })) : null,
+    initialState: async (docId) => {
+      const content = typeof seed === "function" ? seed(docId) : seed;
+      return content ? Y.encodeStateAsUpdate(await createYDoc({ content })) : null;
+    },
   });
   const { port } = await server.listen();
   return { url: `ws://127.0.0.1:${port}`, close: () => server.close(), server };

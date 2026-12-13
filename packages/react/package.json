@@ -4,14 +4,17 @@
   "description": "Agentspace React bindings: collaborative DocEditor on Lexical and Yjs",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./styles.css": "./dist/styles.css"
   },
   "files": [
     "dist"
@@ -20,7 +23,7 @@
     "node": ">=20.19"
   },
   "scripts": {
-    "build": "rm -rf dist && tsup",
+    "build": "rm -rf dist && tsup && cp src/styles.css dist/styles.css",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
   },
@@ -29,9 +32,11 @@
     "@lexical/code": "0.54.0",
     "@lexical/link": "0.54.0",
     "@lexical/list": "0.54.0",
+    "@lexical/markdown": "0.54.0",
     "@lexical/react": "0.54.0",
     "@lexical/rich-text": "0.54.0",
     "@lexical/table": "0.54.0",
+    "@lexical/utils": "0.54.0",
     "@lexical/yjs": "0.54.0",
     "lexical": "0.54.0",
     "react": ">=18.3",
@@ -50,17 +55,22 @@
     "@lexical/code": "0.54.0",
     "@lexical/link": "0.54.0",
     "@lexical/list": "0.54.0",
+    "@lexical/markdown": "0.54.0",
     "@lexical/react": "0.54.0",
     "@lexical/rich-text": "0.54.0",
     "@lexical/table": "0.54.0",
+    "@lexical/utils": "0.54.0",
     "@lexical/yjs": "0.54.0",
+    "@testing-library/react": "^16.3.0",
     "@types/node": "^20.19.43",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
+    "@types/ws": "^8.5.0",
     "happy-dom": "^21.0.4",
     "lexical": "0.54.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "ws": "^8.18.0",
     "yjs": "^13.6.33"
   }
 }
