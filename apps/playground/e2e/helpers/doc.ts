@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { setSelection } from "./selection";
 
 export const MOD = "ControlOrMeta";
 
@@ -23,7 +24,7 @@ export async function waitEditable(page: Page) {
 
 export async function focusEnd(page: Page) {
   await content(page).click();
-  await page.keyboard.press(`${MOD}+End`);
+  await setSelection(page, "end");
 }
 
 export async function typeText(page: Page, text: string) {

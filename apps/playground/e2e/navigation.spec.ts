@@ -6,7 +6,7 @@ test("client-side navigation swaps documents without leaking content", async ({ 
   const page = await open({ docId: alphaId, user: "ana" });
   await waitEditable(page);
   await typeText(page, "alpha");
-  await expect(content(page)).toContainText("alpha");
+  await expect(content(page)).toHaveText("alpha");
   await page.evaluate(() => Object.assign(window, { navMarker: true }));
 
   await page.getByRole("link", { name: "Agentspace playground" }).click();
@@ -15,15 +15,13 @@ test("client-side navigation swaps documents without leaking content", async ({ 
   await waitEditable(page);
   await typeText(page, "beta");
 
-  await expect(content(page)).toContainText("beta");
-  await expect(content(page)).not.toContainText("alpha");
+  await expect(content(page)).toHaveText("beta");
 
   await page.goBack();
   await page.goBack();
   await page.waitForURL(new RegExp(`/doc/${alphaId}`));
   await waitEditable(page);
 
-  await expect(content(page)).toContainText("alpha");
-  await expect(content(page)).not.toContainText("beta");
+  await expect(content(page)).toHaveText("alpha");
   expect(await page.evaluate(() => "navMarker" in window)).toBe(true);
 });

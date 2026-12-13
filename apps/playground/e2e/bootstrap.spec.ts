@@ -1,4 +1,5 @@
 import { blockIds, newDocId, waitConnected } from "./helpers/doc";
+import { consecutive } from "./helpers/poll";
 import { expect, test } from "./fixtures/test";
 
 test("two clients opening a brand-new doc agree on a single block", async ({ open }) => {
@@ -9,15 +10,11 @@ test("two clients opening a brand-new doc agree on a single block", async ({ ope
   ]);
   await Promise.all([waitConnected(ana), waitConnected(ben)]);
 
+  const agree = async () => {
+    const [a, b] = await Promise.all([blockIds(ana), blockIds(ben)]);
+    return a.length === 1 && b.length === 1 && a[0] === b[0];
+  };
   await expect
-    .poll(async () => {
-      const [a, b] = await Promise.all([blockIds(ana), blockIds(ben)]);
-      return a.length === 1 && a[0] === b[0] && b.length === 1;
-    })
-    .toBe(true);
-
-  await ana.waitForTimeout(500);
-  const [a, b] = await Promise.all([blockIds(ana), blockIds(ben)]);
-  expect(a).toHaveLength(1);
-  expect(b).toEqual(a);
+    .poll(consecutive(agree), { intervals: [100], timeout: 15_000 })
+    .toBeGreaterThanOrEqual(10);
 });

@@ -6,6 +6,7 @@ import { join } from "node:path";
 const APP_ROOT = join(import.meta.dirname, "..", "..");
 const READY = "agentspace sync server on";
 const BASE_PORT = 4101;
+const KILL_AFTER_MS = 5_000;
 
 export type SyncServer = {
   url: string;
@@ -46,18 +47,27 @@ export function createSyncServer(slot: number): SyncServer {
       });
     });
 
+  const killNow = () => child?.kill("SIGKILL");
+  process.on("exit", killNow);
+
   const stop = async () => {
     const proc = child;
     child = null;
-    if (!proc || proc.exitCode !== null) return;
-    const exited = new Promise((resolve) => proc.once("exit", resolve));
+    if (!proc || proc.exitCode !== null || proc.signalCode !== null) return;
+    const exited = new Promise<void>((resolve) => proc.once("exit", () => resolve()));
     proc.kill("SIGTERM");
+    const timer = setTimeout(() => proc.kill("SIGKILL"), KILL_AFTER_MS);
     await exited;
+    clearTimeout(timer);
   };
 
   const dispose = async () => {
-    await stop();
-    rmSync(dir, { recursive: true, force: true });
+    try {
+      await stop();
+    } finally {
+      process.off("exit", killNow);
+      rmSync(dir, { recursive: true, force: true });
+    }
   };
 
   return { url: `ws://localhost:${port}`, start, stop, dispose };

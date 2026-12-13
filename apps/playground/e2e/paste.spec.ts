@@ -1,12 +1,5 @@
-import {
-  blockIds,
-  content,
-  newDocId,
-  newParagraph,
-  typeText,
-  waitEditable,
-  MOD,
-} from "./helpers/doc";
+import { blockIds, content, newDocId, newParagraph, typeText, waitEditable } from "./helpers/doc";
+import { setSelection } from "./helpers/selection";
 import { copySelection, pasteHtml, pasteStored } from "./helpers/clipboard";
 import { expect, test } from "./fixtures/test";
 
@@ -30,15 +23,13 @@ test("copy and paste keeps block ids unique and stable", async ({ open }) => {
   await expect.poll(async () => (await blockIds(page)).length).toBe(3);
   const original = await blockIds(page);
 
-  await page.keyboard.press(`${MOD}+Home`);
-  await page.keyboard.press("Shift+ArrowDown");
-  await page.keyboard.press("Shift+End");
+  await setSelection(page, { fromParagraph: 0, toParagraph: 1 });
   await copySelection(page);
-  await page.keyboard.press(`${MOD}+End`);
-  await page.keyboard.press("Enter");
+  await setSelection(page, "end");
   await pasteStored(page);
 
-  await expect.poll(async () => (await blockIds(page)).length).toBeGreaterThan(original.length);
+  await expect(content(page).locator("p")).toHaveText(["one", "two", "threeone", "two"]);
+  await expect.poll(async () => (await blockIds(page)).length).toBe(4);
   const after = await blockIds(page);
   expect(new Set(after).size).toBe(after.length);
   expect(after.slice(0, original.length)).toEqual(original);
