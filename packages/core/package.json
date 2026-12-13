@@ -47,6 +47,7 @@
     "@lexical/table": "0.54.0",
     "@lexical/yjs": "0.54.0",
     "fast-check": "^4.11.0",
+    "happy-dom": "^21.0.4",
     "lexical": "0.54.0",
     "yjs": "^13.6.33"
   }
