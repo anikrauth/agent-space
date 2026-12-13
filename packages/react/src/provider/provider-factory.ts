@@ -17,7 +17,7 @@ export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFa
     const doc = new Y.Doc();
     docMap.set(id, doc);
     registerUndoFilter(doc);
-    const provider = new WebsocketProvider(`${serverUrl}/sync`, id, doc, {
+    const provider = new WebsocketProvider(`${serverUrl.replace(/\/+$/, "")}/sync`, id, doc, {
       connect: false,
       params: { token },
       shouldReconnect: (event) => statusFromClose(event.code).state !== "rejected",
