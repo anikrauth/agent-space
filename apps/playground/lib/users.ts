@@ -1,3 +1,5 @@
+// DEV ONLY: the token is the user id; there is no real authentication. Do not copy into production.
+
 export type PlaygroundUser = {
   id: string;
   name: string;

@@ -1,3 +1,5 @@
+// DEV ONLY: the token is the user id; there is no real authentication. Do not copy into production.
+
 import { mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -26,6 +28,7 @@ const server = createServer({
 });
 
 const { port } = await server.listen();
+console.warn("DEV ONLY: the token is the user id; there is no real authentication. Do not copy into production.");
 console.log(`agentspace sync server on ws://localhost:${port}/sync (db: ${filename})`);
 
 const stop = async () => {

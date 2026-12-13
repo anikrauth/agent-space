@@ -18,3 +18,5 @@ pnpm dev
 This builds the workspace packages, then starts the sync server on `ws://localhost:4100` (override with `AGENTSPACE_PORT`) and Next.js on `http://localhost:3000`. Documents persist in `apps/playground/.data/dev.sqlite`.
 
 Open `http://localhost:3000/doc/welcome?user=ana` and `http://localhost:3000/doc/welcome?user=ben` in two tabs. Switch users with the links above the editor. `viv` is a viewer and cannot edit.
+
+The playground's auth is for development only: the token is the user id and there is no real authentication, so do not copy it into production.
