@@ -11,8 +11,12 @@ const INITIAL_TOOLBAR: ToolbarState = {
   canRedo: false,
 };
 
-export function createEditorStore(): StoreApi<EditorStore> {
+export const selectEditable = (state: EditorStore): boolean =>
+  !state.readOnly && state.status.state === "connected";
+
+export function createEditorStore(readOnly = false): StoreApi<EditorStore> {
   return createStore<EditorStore>((set) => ({
+    readOnly,
     status: { state: "connecting" },
     presence: [],
     title: "",
@@ -21,6 +25,7 @@ export function createEditorStore(): StoreApi<EditorStore> {
     toolbar: INITIAL_TOOLBAR,
     linkPopover: CLOSED_POPOVER,
     blockMenuOpen: false,
+    setReadOnly: (readOnly) => set({ readOnly }),
     setStatus: (status) => set({ status }),
     setPresence: (presence) => set({ presence }),
     setTitle: (title) => set({ title }),

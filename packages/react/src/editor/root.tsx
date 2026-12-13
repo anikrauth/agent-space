@@ -24,7 +24,7 @@ const onError = (error: Error) => {
 };
 
 function RootForDoc({ docId, user, readOnly = false, className, onReady, children }: DocEditorRootProps) {
-  const [store] = useState(createEditorStore);
+  const [store] = useState(() => createEditorStore(readOnly));
   const cursorsRef = useRef<HTMLDivElement>(null);
   const initialConfig: InitialConfigType = {
     namespace: "agentspace",

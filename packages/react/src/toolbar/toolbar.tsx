@@ -4,6 +4,7 @@ import { Redo2, Undo2 } from "lucide-react";
 import { cn } from "../lib/cn";
 import { PresenceList } from "../presence/presence-list";
 import { useEditorStore } from "../store/context";
+import { selectEditable } from "../store/editor-store";
 import { BlockMenu } from "./block-menu";
 import { toggleFormat } from "./commands";
 import { withShortcut } from "./format-shortcut";
@@ -15,8 +16,11 @@ export type ToolbarProps = { className?: string };
 
 export function Toolbar({ className }: ToolbarProps) {
   const [editor] = useLexicalComposerContext();
+  const readOnly = useEditorStore((s) => s.readOnly);
+  const editable = useEditorStore(selectEditable);
   const toolbar = useEditorStore((s) => s.toolbar);
   const openLinkPopover = useEditorStore((s) => s.openLinkPopover);
+  if (readOnly) return null;
   const insert = insertHandlers(editor, openLinkPopover);
 
   return (
@@ -35,6 +39,7 @@ export function Toolbar({ className }: ToolbarProps) {
             icon={icon}
             title={withShortcut(label, shortcut)}
             pressed={toolbar.formats.includes(format)}
+            disabled={!editable}
             onClick={() => toggleFormat(editor, format)}
           />
         ))}
@@ -46,6 +51,7 @@ export function Toolbar({ className }: ToolbarProps) {
             label={label}
             icon={icon}
             active={id === "link" && toolbar.isLink}
+            disabled={!editable}
             onClick={insert[id]}
           />
         ))}
@@ -54,13 +60,13 @@ export function Toolbar({ className }: ToolbarProps) {
         <ToolbarButton
           label="Undo"
           icon={Undo2}
-          disabled={!toolbar.canUndo}
+          disabled={!editable || !toolbar.canUndo}
           onClick={() => editor.dispatchCommand(UNDO_COMMAND, undefined)}
         />
         <ToolbarButton
           label="Redo"
           icon={Redo2}
-          disabled={!toolbar.canRedo}
+          disabled={!editable || !toolbar.canRedo}
           onClick={() => editor.dispatchCommand(REDO_COMMAND, undefined)}
         />
       </div>

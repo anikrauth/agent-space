@@ -9,7 +9,7 @@ export type DocEditorProps = Omit<DocEditorRootProps, "children"> & {
 function DocEditorComponent({ toolbar = "default", ...props }: DocEditorProps) {
   return (
     <Root {...props}>
-      {toolbar === "default" && !props.readOnly && <Toolbar />}
+      {toolbar === "default" && <Toolbar />}
       <Content />
     </Root>
   );

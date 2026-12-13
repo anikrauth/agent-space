@@ -41,6 +41,7 @@ export type LinkKind = "link" | "image";
 export type LinkPopoverState = { open: boolean; url: string; kind: LinkKind };
 
 export type EditorStore = {
+  readOnly: boolean;
   status: ConnectionStatus;
   presence: PresenceUser[];
   title: string;
@@ -49,6 +50,7 @@ export type EditorStore = {
   toolbar: ToolbarState;
   linkPopover: LinkPopoverState;
   blockMenuOpen: boolean;
+  setReadOnly: (readOnly: boolean) => void;
   setStatus: (status: ConnectionStatus) => void;
   setPresence: (presence: PresenceUser[]) => void;
   setTitle: (title: string) => void;

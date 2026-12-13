@@ -1,6 +1,7 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { useEffect, useRef } from "react";
 import { useEditorStore } from "../store/context";
+import { selectEditable } from "../store/editor-store";
 import { createEditorHandle, type EditorHandle } from "./handle";
 
 type EditorStatePluginProps = {
@@ -11,10 +12,12 @@ type EditorStatePluginProps = {
 export function EditorStatePlugin({ readOnly, onReady }: EditorStatePluginProps) {
   const [editor] = useLexicalComposerContext();
   const connected = useEditorStore((s) => s.status.state === "connected");
+  const editable = useEditorStore(selectEditable);
+  const setReadOnly = useEditorStore((s) => s.setReadOnly);
   const setHandle = useEditorStore((s) => s.setHandle);
   const ready = useRef(false);
-  const editable = !readOnly && connected;
 
+  useEffect(() => setReadOnly(readOnly), [readOnly, setReadOnly]);
   useEffect(() => editor.setEditable(editable), [editor, editable]);
 
   useEffect(() => {

@@ -20,7 +20,7 @@ export function LinkPopover({ className }: LinkPopoverProps) {
   const invalid = url !== "" && !(isImage ? validateImageUrl(url) : validateUrl(url));
 
   const submit = () => {
-    if (invalid || (isImage && url === "")) return;
+    if (!editor.isEditable() || invalid || (isImage && url === "")) return;
     if (isImage) insertImage(editor, { src: url, alt: "" });
     else applyLink(editor, url === "" ? null : url);
     close();

@@ -46,12 +46,14 @@ export const toggleFormat = (editor: LexicalEditor, format: TextFormatKey): void
 };
 
 export const insertImage = (editor: LexicalEditor, init: { src: string; alt: string }): void => {
+  if (!editor.isEditable()) return;
   editor.update(() => {
     $insertNodeToNearestRoot($createImageNode(init));
   });
 };
 
 export const insertHorizontalRule = (editor: LexicalEditor): void => {
+  if (!editor.isEditable()) return;
   editor.update(() => {
     $insertNodeToNearestRoot($createHorizontalRuleNode());
   });
