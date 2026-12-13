@@ -9,8 +9,10 @@ export type ProviderFactoryOptions = {
   onStatus: (status: ConnectionStatus) => void;
 };
 
+export type DestroyableProvider = Provider & { destroy(): void };
+
 export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFactoryOptions) {
-  return (id: string, docMap: Map<string, Y.Doc>): Provider => {
+  return (id: string, docMap: Map<string, Y.Doc>): DestroyableProvider => {
     const doc = new Y.Doc();
     docMap.set(id, doc);
     const provider = new WebsocketProvider(`${serverUrl}/sync`, id, doc, {
@@ -24,6 +26,6 @@ export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFa
     provider.on("connection-close", (event) => {
       onStatus(event ? statusFromClose(event.code) : { state: "disconnected" });
     });
-    return provider as unknown as Provider;
+    return provider as unknown as DestroyableProvider;
   };
 }

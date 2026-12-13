@@ -10,20 +10,28 @@ export const USER = { id: "u1", name: "Ed One", color: "#2563eb" };
 
 export type Sink = { status?: ConnectionStatus; handle?: EditorHandle };
 
-type Options = { docId: string; token?: string; readOnly?: boolean; getToken?: () => Promise<string> };
+type Options = {
+  docId: string;
+  token?: string;
+  readOnly?: boolean;
+  getToken?: () => Promise<string>;
+  strict?: boolean;
+};
 
 function StatusProbe({ sink }: { sink: Sink }) {
   sink.status = useEditorStore((s) => s.status);
   return null;
 }
 
+type Rerender = Pick<Options, "docId" | "readOnly" | "getToken">;
+
 export function renderEditor(url: string, options: Options) {
   const sink: Sink = {};
-  const getToken = options.getToken ?? (() => Promise.resolve(options.token ?? "ed1"));
+  const initialGetToken = options.getToken ?? (() => Promise.resolve(options.token ?? "ed1"));
   const onReady = (handle: EditorHandle) => {
     sink.handle = handle;
   };
-  const ui = ({ docId, readOnly }: Pick<Options, "docId" | "readOnly">) => (
+  const ui = ({ docId, readOnly, getToken = initialGetToken }: Rerender) => (
     <AgentspaceProvider serverUrl={url} getToken={getToken}>
       <DocEditor.Root docId={docId} user={USER} readOnly={readOnly} onReady={onReady}>
         <DocEditor.Content />
@@ -31,7 +39,7 @@ export function renderEditor(url: string, options: Options) {
       </DocEditor.Root>
     </AgentspaceProvider>
   );
-  const result = render(ui(options));
+  const result = render(ui(options), { reactStrictMode: options.strict });
   const content = () => result.container.querySelector<HTMLElement>(".as-content")!;
   const editor = () => (content() as unknown as { __lexicalEditor: LexicalEditor }).__lexicalEditor;
   return {
@@ -39,6 +47,6 @@ export function renderEditor(url: string, options: Options) {
     sink,
     content,
     editor,
-    rerenderWith: (next: Pick<Options, "docId" | "readOnly">) => result.rerender(ui(next)),
+    rerenderWith: (next: Rerender) => result.rerender(ui(next)),
   };
 }

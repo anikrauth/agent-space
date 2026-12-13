@@ -1,5 +1,9 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  test: { environment: "happy-dom", setupFiles: ["./test/setup.ts"] },
+  test: {
+    environment: "happy-dom",
+    setupFiles: ["./test/setup.ts"],
+    poolOptions: { forks: { execArgv: ["--no-experimental-webstorage"] } },
+  },
 });

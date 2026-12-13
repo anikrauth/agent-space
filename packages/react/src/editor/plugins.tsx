@@ -9,14 +9,12 @@ import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { TabIndentationPlugin } from "@lexical/react/LexicalTabIndentationPlugin";
 import { TablePlugin } from "@lexical/react/LexicalTablePlugin";
 import { TRANSFORMERS } from "@lexical/markdown";
-import { useContext, useMemo } from "react";
-import { useAgentspaceConfig } from "../provider/config";
-import { createProviderFactory } from "../provider/provider-factory";
-import { useEditorStore } from "../store/context";
+import { useContext } from "react";
 import { BlockIdsPlugin } from "./block-ids-plugin";
 import { CursorsContext } from "./cursors-context";
 import { EditorStatePlugin } from "./editor-state-plugin";
 import type { EditorHandle } from "./handle";
+import { useProviderFactory } from "./use-provider-factory";
 import { useToken } from "./use-token";
 
 export type EditorUser = { id: string; name: string; color: string };
@@ -39,14 +37,8 @@ export function validateUrl(url: string): boolean {
 }
 
 export function EditorPlugins({ docId, user, readOnly, onReady }: EditorPluginsProps) {
-  const { serverUrl } = useAgentspaceConfig();
-  const setStatus = useEditorStore((s) => s.setStatus);
   const cursorsRef = useContext(CursorsContext);
-  const token = useToken();
-  const providerFactory = useMemo(
-    () => (token === null ? null : createProviderFactory({ serverUrl, token, onStatus: setStatus })),
-    [serverUrl, token, setStatus],
-  );
+  const providerFactory = useProviderFactory(useToken());
 
   return (
     <>
