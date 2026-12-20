@@ -1,69 +1,13 @@
-import {
-  $createParagraphNode,
-  $getRoot,
-  $getSelection,
-  $isRangeSelection,
-  $isTextNode,
-  type ElementNode,
-} from "lexical";
 import { describe, expect, it } from "vitest";
 import * as Y from "yjs";
-import { registerUndoFilter } from "../../src/provider/undo-filter";
-import { createPeer, link, type Peer } from "../helpers/collab-pair";
-
-const typeAtEnd = (text: string) => () => {
-  ($getRoot().getFirstChildOrThrow() as ElementNode).selectEnd();
-  const selection = $getSelection();
-  if (!$isRangeSelection(selection)) throw new Error("no selection");
-  selection.insertText(text);
-};
-
-const bold = (from: number, to: number) => () => {
-  const node = $getRoot().getFirstDescendant();
-  if (!$isTextNode(node)) throw new Error("no text");
-  node.select(from, to);
-  const selection = $getSelection();
-  if (!$isRangeSelection(selection)) throw new Error("no selection");
-  selection.formatText("bold");
-};
-
-const hasBold = (peer: Peer) =>
-  peer.editor.getEditorState().read(() =>
-    $getRoot()
-      .getAllTextNodes()
-      .some((node) => node.hasFormat("bold")),
-  );
-
-const paragraphItems = (peer: Peer) => {
-  const root = peer.doc.get("root", Y.XmlText);
-  const paragraph = root.toDelta()[0].insert as Y.XmlText;
-  const items: Y.Item[] = [];
-  for (let item = paragraph._start; item !== null; item = item.right) items.push(item);
-  return items;
-};
-
-async function setup(filtered: boolean) {
-  const ana = createPeer(1);
-  const ben = createPeer(2);
-  if (filtered) {
-    registerUndoFilter(ana.doc);
-    registerUndoFilter(ben.doc);
-  }
-  const flush = link(ana, ben);
-  await ben.edit(() => $getRoot().append($createParagraphNode()));
-  await flush();
-  return { ana, ben, flush };
-}
-
-async function anaCreatesBenTypes(filtered: boolean) {
-  const pair = await setup(filtered);
-  await pair.ana.edit(typeAtEnd("A1"));
-  await pair.flush();
-  await pair.ben.edit(typeAtEnd("B1"));
-  await pair.flush();
-  expect([pair.ana.text(), pair.ben.text()]).toEqual(["A1B1", "A1B1"]);
-  return pair;
-}
+import {
+  anaCreatesBenTypes,
+  bold,
+  hasBold,
+  paragraphItems,
+  setup,
+  typeAtEnd,
+} from "../helpers/undo-scenarios";
 
 describe("binding assumptions the undo filter relies on", () => {
   it("a v1 text node is a Y.Map marker embedded before its characters", async () => {
