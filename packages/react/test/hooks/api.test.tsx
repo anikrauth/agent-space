@@ -25,6 +25,9 @@ describe("public API", () => {
     expectTypeOf<DocEditorRootProps["user"]>().toEqualTypeOf<EditorUser>();
     expectTypeOf<EditorUser>().toEqualTypeOf<{ id: string; name: string; color: string }>();
     expectTypeOf<AgentspaceProviderProps["serverUrl"]>().toEqualTypeOf<string>();
+    expectTypeOf<AgentspaceProviderProps["uploadImage"]>().toEqualTypeOf<
+      ((file: File) => Promise<string>) | undefined
+    >();
     expectTypeOf<DocumentState["status"]>().toEqualTypeOf<ConnectionStatus>();
   });
 });

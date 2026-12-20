@@ -24,6 +24,7 @@ type Options = {
   getToken?: () => Promise<string>;
   user?: typeof USER;
   strict?: boolean;
+  uploadImage?: (file: File) => Promise<string>;
 };
 
 function StatusProbe({ sink }: { sink: Sink }) {
@@ -41,7 +42,7 @@ export function renderEditor(url: string, options: Options) {
     sink.handle = handle;
   };
   const ui = ({ docId, readOnly, getToken = initialGetToken, user = USER }: Rerender) => (
-    <AgentspaceProvider serverUrl={url} getToken={getToken}>
+    <AgentspaceProvider serverUrl={url} getToken={getToken} uploadImage={options.uploadImage}>
       <DocEditor.Root docId={docId} user={user} readOnly={readOnly} onReady={onReady}>
         <DocEditor.Toolbar />
         <DocEditor.Content />

@@ -19,3 +19,16 @@ export const pasteHtml = (page: Page, html: string) => fire(page, { type: "paste
 export const copySelection = (page: Page) => fire(page, { type: "copy" });
 
 export const pasteStored = (page: Page) => fire(page, { type: "paste" });
+
+const PNG_BASE64 =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
+export const pasteImage = (page: Page) =>
+  page.evaluate((base64) => {
+    const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+    const data = new DataTransfer();
+    data.items.add(new File([bytes], "dot.png", { type: "image/png" }));
+    const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(event, "clipboardData", { value: data });
+    document.querySelector(".as-content")?.dispatchEvent(event);
+  }, PNG_BASE64);

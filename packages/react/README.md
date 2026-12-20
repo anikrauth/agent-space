@@ -70,6 +70,25 @@ import dynamic from "next/dynamic";
 const Editor = dynamic(() => import("./editor").then((m) => m.Editor), { ssr: false });
 ```
 
+## Pasting images
+
+Pass `uploadImage` to `AgentspaceProvider` to let editors paste image files:
+
+```tsx
+<AgentspaceProvider
+  serverUrl="wss://sync.example.com"
+  getToken={getToken}
+  uploadImage={async (file) => (await upload(file)).url}
+>
+```
+
+Its type is `(file: File) => Promise<string>`. Define it at module level, or memoize it, so its identity stays stable. The promise resolves to the URL of the stored image.
+
+- The editor uploads each pasted `image/*` file in order and inserts an image with the returned URL. This runs only while the editor is editable.
+- Without `uploadImage`, pasted image files are ignored. Text and HTML still paste as usual.
+- The URL must start with `http:` or `https:`. Any other result (`data:`, `blob:`, `javascript:`, a relative path) is rejected.
+- A rejected upload or an unsafe URL inserts nothing and is logged with `console.error`.
+
 ## Connection status
 
 `useDocument().status.state` is one of:

@@ -3,6 +3,7 @@ import { createContext, useContext } from "react";
 export type AgentspaceConfig = {
   serverUrl: string;
   getToken: () => Promise<string>;
+  uploadImage?: (file: File) => Promise<string>;
 };
 
 export const AgentspaceContext = createContext<AgentspaceConfig | null>(null);
