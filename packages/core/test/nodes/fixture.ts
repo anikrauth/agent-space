@@ -68,7 +68,7 @@ export const fixture = {
         {},
       ),
       { type: "horizontalrule", version: 1 },
-      { type: "image", version: 1, src: "a.png", alt: "A", width: 320 },
+      { type: "image", version: 1, src: "https://x.test/a.png", alt: "A", width: 320 },
     ],
     { direction: null },
   ),

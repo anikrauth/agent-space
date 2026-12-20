@@ -1,3 +1,5 @@
+import { isSafeImageSrc } from "@agentspace/core";
+
 const hasProtocol = (url: string, allowed: ReadonlySet<string>): boolean => {
   try {
     return allowed.has(new URL(url).protocol);
@@ -7,8 +9,7 @@ const hasProtocol = (url: string, allowed: ReadonlySet<string>): boolean => {
 };
 
 const LINK_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
-const IMAGE_PROTOCOLS = new Set(["http:", "https:"]);
 
 export const validateUrl = (url: string): boolean => hasProtocol(url, LINK_PROTOCOLS);
 
-export const validateImageUrl = (url: string): boolean => hasProtocol(url, IMAGE_PROTOCOLS);
+export const validateImageUrl = (url: string): boolean => isSafeImageSrc(url);

@@ -141,6 +141,9 @@ importers:
       '@lexical/headless':
         specifier: 0.54.0
         version: 0.54.0(typescript@5.9.3)
+      '@lexical/html':
+        specifier: 0.54.0
+        version: 0.54.0(typescript@5.9.3)
       '@lexical/link':
         specifier: 0.54.0
         version: 0.54.0(typescript@5.9.3)

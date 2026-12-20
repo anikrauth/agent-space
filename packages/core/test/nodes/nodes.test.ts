@@ -28,11 +28,11 @@ describe("node set", () => {
     const editor = createDocEditor();
     editor.update(
       () => {
-        const img = $createImageNode({ src: "a.png", alt: "A", width: 320 });
+        const img = $createImageNode({ src: "https://x.test/a.png", alt: "A", width: 320 });
         $getRoot().append(img);
         const { src, alt, width } = img.exportJSON();
-        expect({ src, alt, width }).toEqual({ src: "a.png", alt: "A", width: 320 });
-        expect($createImageNode({ src: "b.png" }).exportJSON()).toMatchObject({
+        expect({ src, alt, width }).toEqual({ src: "https://x.test/a.png", alt: "A", width: 320 });
+        expect($createImageNode({ src: "https://x.test/b.png" }).exportJSON()).toMatchObject({
           alt: "",
           width: null,
         });
@@ -47,7 +47,7 @@ describe("node set", () => {
       () => {
         $getRoot().append($createParagraphNode());
         const hr = $createHorizontalRuleNode();
-        const img = $createImageNode({ src: "a.png" });
+        const img = $createImageNode({ src: "https://x.test/a.png" });
         expect(hr).toBeInstanceOf(HorizontalRuleNode);
         expect(img).toBeInstanceOf(ImageNode);
         expect(hr.decorate()).toBeNull();
