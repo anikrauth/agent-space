@@ -22,7 +22,7 @@ export function createProviderFactory({ serverUrl, token, getToken, onStatus }: 
     let used = token;
     let synced = false;
     let alive = true;
-    const retried = new Set<string>();
+    let retrying = false;
     const emit = (status: ConnectionStatus) => {
       if (status.state === "disconnected" && last === "disconnected") return;
       last = status.state;
@@ -45,7 +45,7 @@ export function createProviderFactory({ serverUrl, token, getToken, onStatus }: 
     const retryRejected = () => {
       emit({ state: "disconnected" });
       const rejected = used;
-      retried.add(rejected);
+      retrying = true;
       refresh().then((fresh) => {
         if (!alive) return;
         if (fresh === null || fresh === rejected) emit({ state: "rejected", code: 4401 });
@@ -60,10 +60,11 @@ export function createProviderFactory({ serverUrl, token, getToken, onStatus }: 
     provider.on("sync", (isSynced) => {
       if (!isSynced) return;
       synced = true;
+      retrying = false;
       emit({ state: "connected" });
     });
     provider.on("connection-close", (event) => {
-      if (event?.code === 4401 && synced && !retried.has(used)) return retryRejected();
+      if (event?.code === 4401 && synced && !retrying) return retryRejected();
       const status = event ? statusFromClose(event.code) : { state: "disconnected" as const };
       emit(status);
       if (status.state !== "rejected") void refresh();

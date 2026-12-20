@@ -102,4 +102,18 @@ describe("token refresh", () => {
     expect(statuses.at(-1)).toEqual({ state: "rejected", code: 4401 });
     expect(getToken).not.toHaveBeenCalled();
   });
+
+  it("stops after one retry when every refreshed token is rejected", async () => {
+    const accepted = new Set(["t1"]);
+    let issued = 1;
+    const getToken = vi.fn(() => Promise.resolve(`t${++issued}`));
+    const { sockets, statuses } = await setup(getToken, accepted);
+    await waitFor(() => connected(statuses));
+    accepted.clear();
+    sockets[0]!.close(1000);
+    await waitFor(() => statuses.at(-1)?.state === "rejected");
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    expect(statuses.at(-1)).toEqual({ state: "rejected", code: 4401 });
+    expect(getToken.mock.calls.length).toBeLessThanOrEqual(2);
+  });
 });
