@@ -25,8 +25,16 @@ export function createEditorStore(readOnly = false): StoreApi<EditorStore> {
     toolbar: INITIAL_TOOLBAR,
     linkPopover: CLOSED_POPOVER,
     blockMenuOpen: false,
-    setReadOnly: (readOnly) => set({ readOnly }),
-    setStatus: (status) => set({ status }),
+    setReadOnly: (readOnly) =>
+      set((state) => {
+        const next = { ...state, readOnly };
+        return selectEditable(next) ? { readOnly } : { readOnly, blockMenuOpen: false };
+      }),
+    setStatus: (status) =>
+      set((state) => {
+        const next = { ...state, status };
+        return selectEditable(next) ? { status } : { status, blockMenuOpen: false };
+      }),
     setPresence: (presence) => set({ presence }),
     setTitle: (title) => set({ title }),
     setYdoc: (ydoc) => set({ ydoc }),

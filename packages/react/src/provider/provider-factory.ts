@@ -17,6 +17,12 @@ export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFa
     const doc = new Y.Doc();
     docMap.set(id, doc);
     registerUndoFilter(doc);
+    let last: ConnectionStatus["state"] | null = null;
+    const emit = (status: ConnectionStatus) => {
+      if (status.state === "disconnected" && last === "disconnected") return;
+      last = status.state;
+      onStatus(status);
+    };
     const provider = new WebsocketProvider(`${serverUrl.replace(/\/+$/, "")}/sync`, id, doc, {
       connect: false,
       params: { token },
@@ -24,13 +30,13 @@ export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFa
       disableBc: true,
     });
     provider.on("status", ({ status }) => {
-      if (status === "connecting") onStatus({ state: status });
+      if (status === "connecting" && last !== "disconnected") emit({ state: status });
     });
     provider.on("sync", (synced) => {
-      if (synced) onStatus({ state: "connected" });
+      if (synced) emit({ state: "connected" });
     });
     provider.on("connection-close", (event) => {
-      onStatus(event ? statusFromClose(event.code) : { state: "disconnected" });
+      emit(event ? statusFromClose(event.code) : { state: "disconnected" });
     });
     return provider as unknown as DestroyableProvider;
   };

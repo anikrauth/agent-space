@@ -107,7 +107,7 @@ describe("connected means synced", () => {
 });
 
 describe("reconnect", () => {
-  it("goes disconnected then connecting, and connects again only after its sync", async () => {
+  it("goes disconnected, stays disconnected while retrying, and connects again only after its sync", async () => {
     const log: string[] = [];
     const factory = createProviderFactory({
       serverUrl: server.url,
@@ -129,7 +129,6 @@ describe("reconnect", () => {
       "status:connecting",
       "status:connected",
       "status:disconnected",
-      "status:connecting",
       "status:connected",
     ]);
     const secondOpen = log.lastIndexOf("socket:open");

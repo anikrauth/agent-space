@@ -13,10 +13,11 @@ const USERS: Record<string, User> = {
 type Seed = SerializedEditorState | ((docId: string) => SerializedEditorState | undefined);
 
 export async function startTestServer(
-  opts: { seed?: Seed } = {},
+  opts: { seed?: Seed; port?: number } = {},
 ): Promise<{ url: string; close(): Promise<void>; server: AgentspaceServer }> {
-  const { seed } = opts;
+  const { seed, port: requestedPort } = opts;
   const server = createServer({
+    port: requestedPort,
     persistence: memoryAdapter(),
     authenticate: async (token) => USERS[token] ?? null,
     initialState: async (docId) => {

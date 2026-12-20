@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { DocEditor } from "../../src/editor/doc-editor";
 import { AgentspaceProvider } from "../../src/provider/agentspace-provider";
@@ -49,5 +49,20 @@ describe("toolbar respects editability", () => {
     expect(view.content().querySelector("hr, img")).toBeNull();
     expect(JSON.stringify(view.editor().getEditorState().toJSON())).toBe(before);
     expect((view.getByRole("button", { name: "Bold" }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("block menu does not reopen after reconnect", async () => {
+    const server = await startTestServer({ seed: paragraphs("Hello") });
+    const view = renderEditor(server.url, { docId: "editable-menu-reconnect" });
+    await ready(view);
+    fireEvent.click(view.getByRole("button", { name: /Block type/ }));
+    expect(view.queryByRole("listbox")).not.toBeNull();
+
+    act(() => view.sink.store!.getState().setStatus({ state: "disconnected" }));
+    expect(view.queryByRole("listbox")).toBeNull();
+    act(() => view.sink.store!.getState().setStatus({ state: "connected" }));
+    expect(view.queryByRole("listbox")).toBeNull();
+    cleanup();
+    await server.close();
   });
 });
