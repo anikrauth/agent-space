@@ -123,9 +123,17 @@ describe("DocEditor", () => {
           <DocEditor docId={nextDoc()} user={USER} toolbar={toolbar} />
         </AgentspaceProvider>,
       );
-      expect(view.getAllByRole("list", { name: "Collaborators" })).toHaveLength(1);
+      const lists = view.getAllByRole("list", { name: "Collaborators" });
+      expect(lists).toHaveLength(1);
+      expect(lists[0]!.classList.contains("as-presence-row")).toBe(true);
       cleanup();
     }
+  });
+
+  it("headless presence list does not use the DocEditor row class", () => {
+    const view = renderEditor(server.url, { docId: nextDoc() });
+    const list = view.getByRole("list", { name: "Collaborators" });
+    expect(list.classList.contains("as-presence-row")).toBe(false);
   });
 
   it("starts not editable before the first sync", () => {

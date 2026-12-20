@@ -11,7 +11,7 @@ function DocEditorComponent({ toolbar = "default", ...props }: DocEditorProps) {
   return (
     <Root {...props}>
       {toolbar === "default" && <Toolbar />}
-      <PresenceList />
+      <PresenceList className="as-presence-row" />
       <Content />
     </Root>
   );
