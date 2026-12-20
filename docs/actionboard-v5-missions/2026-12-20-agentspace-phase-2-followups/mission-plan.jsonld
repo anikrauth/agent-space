@@ -1,0 +1,968 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Project",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups",
+      "name": "Agentspace Phase 2 Follow-ups",
+      "identifier": "agentspace-phase-2-followups",
+      "startDate": "2026-12-20",
+      "member": [
+        {
+          "@id": "urn:voltron:lion:blue"
+        },
+        {
+          "@id": "urn:voltron:lion:red"
+        },
+        {
+          "@id": "urn:voltron:lion:yellow"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:brief"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:plan"
+        }
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:plan",
+      "name": "Mission Plan — Agentspace Phase 2 Follow-ups",
+      "about": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups"
+      },
+      "datePublished": "2026-12-20",
+      "creator": {
+        "@id": "urn:voltron:lion:main"
+      },
+      "abstract": "8 assignments, subagent-driven with per-task review. Approved by user; execution under way.",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:1"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:2"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:3"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:4"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:5"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:6"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:7"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:8"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:1"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:2"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:3"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:4"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:5"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:6"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:1"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:2"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:3"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:4"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:5"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:6"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:7"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:main",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Black Agent",
+      "description": "Mission commander. Plans, delegates, gates, reports."
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:blue",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Blue Agent",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "specialty",
+        "value": "data-and-integrations"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:red",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Red Agent",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "specialty",
+        "value": "rapid-execution"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:yellow",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Yellow Agent",
+      "additionalProperty": {
+        "@type": "PropertyValue",
+        "name": "specialty",
+        "value": "quality-and-defense"
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:1",
+      "name": "Undo filter hardening [Task 1]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/test/provider/undo-filter-hardening.test.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/helpers/undo-scenarios.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/provider/undo-filter.test.ts"
+        }
+      ],
+      "actionStatus": "https://schema.org/CompletedActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Consumer undo filter still applies; deleted-embed and redo tests pass on both peers"
+      }
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:2",
+      "name": "Whole-block undo [Task 2]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/src/provider/undo-filter.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/provider/undo-occupancy.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/provider/undo-block.test.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/helpers/block-scenarios.ts"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/e2e/undo.spec.ts"
+        }
+      ],
+      "actionStatus": "https://schema.org/ActiveActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Undo of Ana's new block keeps Ben's text on both peers in 3 browsers; dead-step undo still falls through"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-followups:assignment:1"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:3",
+      "name": "Steady outage status, block menu close [Task 3]",
+      "agent": {
+        "@id": "urn:voltron:lion:blue"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/src/store/editor-store.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/store/store.test.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/toolbar/editable.test.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/provider/provider-factory.test.ts"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Statuses during a 1.5 s outage are exactly [disconnected]; block menu stays closed after reconnect"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-followups:assignment:2"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:4",
+      "name": "Token refresh, user change [Task 4]",
+      "agent": {
+        "@id": "urn:voltron:lion:blue"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/src/provider/provider-factory.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/editor/use-provider-factory.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/editor/use-token.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/editor/root.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/helpers/server.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/provider/token-refresh.test.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/editor/navigation.test.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/components/editor-shell.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:docs/spec.md"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Expired token replaced without rejected; one 4401 retry only after a prior sync; user change reconnects as new user"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-followups:assignment:3"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:5",
+      "name": "Safe image src in core [Task 5]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/core/src/nodes/image-src.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/src/nodes/image-node.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/src/nodes/index.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/src/index.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/core/test/nodes/image-dom.test.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/lib/validate-url.ts"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "javascript:, data:, blob: and relative src never reach the DOM; pasted <img> imports"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-followups:assignment:4"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:6",
+      "name": "Image paste via uploadImage [Task 6]",
+      "agent": {
+        "@id": "urn:voltron:lion:blue"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/src/editor/image-paste-plugin.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/provider/config.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/provider/agentspace-provider.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/editor/plugins.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/index.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/editor/image-paste.test.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/app/api/upload/route.ts"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/app/uploads/[name]/route.ts"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/components/doc-view.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/e2e/paste.spec.ts"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Pasted PNG appears for both users with an http src; failed or unsafe upload inserts nothing"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-followups:assignment:5"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:7",
+      "name": "Presence placement [Task 7]",
+      "agent": {
+        "@id": "urn:voltron:lion:red"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:packages/react/src/toolbar/toolbar.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/src/editor/doc-editor.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/toolbar/toolbar.test.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/test/editor/doc-editor.test.tsx"
+        },
+        {
+          "@id": "urn:voltron:file:apps/playground/e2e/collab.spec.ts"
+        },
+        {
+          "@id": "urn:voltron:file:packages/react/README.md"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "Exactly one Collaborators list on an editor page, with and without the toolbar"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-followups:assignment:6"
+        }
+      ]
+    },
+    {
+      "@type": "Action",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:assignment:8",
+      "name": "CI, upstream draft, changeset, verification [Task 8]",
+      "agent": {
+        "@id": "urn:voltron:lion:yellow"
+      },
+      "object": [
+        {
+          "@id": "urn:voltron:file:.github/workflows/ci.yml"
+        },
+        {
+          "@id": "urn:voltron:file:docs/upstream/lexical-undo-orphan.md"
+        },
+        {
+          "@id": "urn:voltron:file:.changeset/phase-2-followups.md"
+        },
+        {
+          "@id": "urn:voltron:file:README.md"
+        }
+      ],
+      "actionStatus": "https://schema.org/PotentialActionStatus",
+      "result": {
+        "@type": "DefinedTerm",
+        "name": "acceptance",
+        "description": "lint, typecheck, unit, build, packaging and full e2e (default and CI=1) green; CI actions off Node 20 runtime"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "dependsOn",
+          "value": "urn:voltron:mission:agentspace-phase-2-followups:assignment:7"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/provider/undo-filter-hardening.test.ts",
+      "name": "packages/react/test/provider/undo-filter-hardening.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/helpers/undo-scenarios.ts",
+      "name": "packages/react/test/helpers/undo-scenarios.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/provider/undo-filter.test.ts",
+      "name": "packages/react/test/provider/undo-filter.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/provider/undo-filter.ts",
+      "name": "packages/react/src/provider/undo-filter.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/provider/undo-occupancy.ts",
+      "name": "packages/react/src/provider/undo-occupancy.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/provider/undo-block.test.ts",
+      "name": "packages/react/test/provider/undo-block.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/helpers/block-scenarios.ts",
+      "name": "packages/react/test/helpers/block-scenarios.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/e2e/undo.spec.ts",
+      "name": "apps/playground/e2e/undo.spec.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/store/editor-store.ts",
+      "name": "packages/react/src/store/editor-store.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/store/store.test.ts",
+      "name": "packages/react/test/store/store.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/toolbar/editable.test.tsx",
+      "name": "packages/react/test/toolbar/editable.test.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/provider/provider-factory.test.ts",
+      "name": "packages/react/test/provider/provider-factory.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/provider/provider-factory.ts",
+      "name": "packages/react/src/provider/provider-factory.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/editor/use-provider-factory.ts",
+      "name": "packages/react/src/editor/use-provider-factory.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/editor/use-token.ts",
+      "name": "packages/react/src/editor/use-token.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/editor/root.tsx",
+      "name": "packages/react/src/editor/root.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/helpers/server.ts",
+      "name": "packages/react/test/helpers/server.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/provider/token-refresh.test.ts",
+      "name": "packages/react/test/provider/token-refresh.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/editor/navigation.test.tsx",
+      "name": "packages/react/test/editor/navigation.test.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/components/editor-shell.tsx",
+      "name": "apps/playground/components/editor-shell.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:docs/spec.md",
+      "name": "docs/spec.md"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/nodes/image-src.ts",
+      "name": "packages/core/src/nodes/image-src.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/nodes/image-node.ts",
+      "name": "packages/core/src/nodes/image-node.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/nodes/index.ts",
+      "name": "packages/core/src/nodes/index.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/src/index.ts",
+      "name": "packages/core/src/index.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/core/test/nodes/image-dom.test.ts",
+      "name": "packages/core/test/nodes/image-dom.test.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/lib/validate-url.ts",
+      "name": "packages/react/src/lib/validate-url.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/editor/image-paste-plugin.tsx",
+      "name": "packages/react/src/editor/image-paste-plugin.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/provider/config.ts",
+      "name": "packages/react/src/provider/config.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/provider/agentspace-provider.tsx",
+      "name": "packages/react/src/provider/agentspace-provider.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/editor/plugins.tsx",
+      "name": "packages/react/src/editor/plugins.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/index.ts",
+      "name": "packages/react/src/index.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/editor/image-paste.test.tsx",
+      "name": "packages/react/test/editor/image-paste.test.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/app/api/upload/route.ts",
+      "name": "apps/playground/app/api/upload/route.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/app/uploads/[name]/route.ts",
+      "name": "apps/playground/app/uploads/[name]/route.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/components/doc-view.tsx",
+      "name": "apps/playground/components/doc-view.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/e2e/paste.spec.ts",
+      "name": "apps/playground/e2e/paste.spec.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/toolbar/toolbar.tsx",
+      "name": "packages/react/src/toolbar/toolbar.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/src/editor/doc-editor.tsx",
+      "name": "packages/react/src/editor/doc-editor.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/toolbar/toolbar.test.tsx",
+      "name": "packages/react/test/toolbar/toolbar.test.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/test/editor/doc-editor.test.tsx",
+      "name": "packages/react/test/editor/doc-editor.test.tsx"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:apps/playground/e2e/collab.spec.ts",
+      "name": "apps/playground/e2e/collab.spec.ts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:packages/react/README.md",
+      "name": "packages/react/README.md"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:.github/workflows/ci.yml",
+      "name": ".github/workflows/ci.yml"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:docs/upstream/lexical-undo-orphan.md",
+      "name": "docs/upstream/lexical-undo-orphan.md"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:.changeset/phase-2-followups.md",
+      "name": ".changeset/phase-2-followups.md"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "urn:voltron:file:README.md",
+      "name": "README.md"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:1",
+      "name": "code-implementation (React, Lexical, Yjs internals)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Red Agent; Yjs UndoManager source checked in node_modules"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:2",
+      "name": "api-integration (y-websocket provider, Next.js route handlers)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Blue Agent"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:3",
+      "name": "test-authoring (Vitest, Playwright, 3 browsers)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Yellow Agent; browsers installed"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:4",
+      "name": "security-review (image src, upload route)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Yellow Agent via task reviews; Review Focus items 4-5"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:5",
+      "name": "web-research (GitHub Actions latest majors)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "covered"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "gh api releases, read-only"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:gap:6",
+      "name": "live-browser-action",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "use-existing-skill:webapp-testing"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "notes",
+          "value": "Optional manual playground check; Playwright covers the gate"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:1",
+      "additionalType": "Risk",
+      "name": "Undo filter or stack guard makes peers diverge or changes ordinary undo",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "technical"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "H"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "Convergence asserted by full-JSON compare; stack held only when the filter keeps an item; Step 7 fallback keeps the known limitation"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:2",
+      "additionalType": "Risk",
+      "name": "Token refresh loops on a permanently bad token",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "technical"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "At most one retry per rejected token value; getToken call count bounded in tests"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:3",
+      "additionalType": "Risk",
+      "name": "Synthetic file paste unsupported in a browser engine",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "integration"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "DataTransfer via page.evaluate; a browser lacking it is skipped with a stated reason"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:4",
+      "additionalType": "Risk",
+      "name": "XSS through image src or uploaded SVG",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "technical"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "H"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "http/https only at import and render; upload route rejects SVG and >5 MiB"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:5",
+      "additionalType": "Risk",
+      "name": "Removing presence from Toolbar breaks headless hosts",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "scope"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "M"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "Changeset and README call it out as a behaviour change"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:6",
+      "additionalType": "Risk",
+      "name": "Sequential tasks edit shared files (undo-filter.ts, provider-factory.ts, READMEs, server.ts helper)",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "integration"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "L"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "One owner per file below; later tasks edit after hand-off via Depends On, never in parallel"
+        }
+      ]
+    },
+    {
+      "@type": "Thing",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:risk:7",
+      "additionalType": "Risk",
+      "name": "Local native-module swap (better-sqlite3) diverges from CI",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "category",
+          "value": "data-loss"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "severity",
+          "value": "L"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mitigation",
+          "value": "node_modules only, backup kept; CI installs from lockfile"
+        }
+      ]
+    }
+  ]
+}
