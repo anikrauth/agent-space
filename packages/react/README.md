@@ -59,6 +59,8 @@ For a custom layout, compose the parts. Every exported component accepts `classN
 </DocEditor.Root>
 ```
 
+Presence: `DocEditor.Toolbar` does not render the collaborator list. Hosts using the headless parts render `<PresenceList />` themselves wherever they want it; `<DocEditor>` includes it.
+
 ## Next.js
 
 The editor uses the DOM, so it runs on the client only. Load it with `next/dynamic` and `ssr: false` from a client component:

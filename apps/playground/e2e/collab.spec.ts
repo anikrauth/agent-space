@@ -15,6 +15,13 @@ test("ben sees ana's typing, cursor and presence", async ({ open }) => {
   await expect(presence.locator("li[title='Ana']")).toHaveCount(1);
 });
 
+test("an editor sees one collaborator list", async ({ open }) => {
+  const docId = newDocId("presence");
+  const ana = await open({ docId, user: "ana" });
+  await waitEditable(ana);
+  await expect(ana.getByRole("list", { name: "Collaborators" })).toHaveCount(1);
+});
+
 test("content persists across a reload", async ({ open }) => {
   const docId = newDocId("persist");
   const ana = await open({ docId, user: "ana" });

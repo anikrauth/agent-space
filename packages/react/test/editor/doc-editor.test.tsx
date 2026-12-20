@@ -116,6 +116,18 @@ describe("DocEditor", () => {
     expect(view.content().getAttribute("contenteditable")).toBe("false");
   });
 
+  it("DocEditor shows one collaborator list with and without the toolbar", () => {
+    for (const toolbar of ["default", "none"] as const) {
+      const view = render(
+        <AgentspaceProvider serverUrl={server.url} getToken={() => Promise.resolve("ed1")}>
+          <DocEditor docId={nextDoc()} user={USER} toolbar={toolbar} />
+        </AgentspaceProvider>,
+      );
+      expect(view.getAllByRole("list", { name: "Collaborators" })).toHaveLength(1);
+      cleanup();
+    }
+  });
+
   it("starts not editable before the first sync", () => {
     const seen: boolean[] = [];
     render(

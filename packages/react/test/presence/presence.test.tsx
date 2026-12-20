@@ -24,7 +24,7 @@ describe("presence", () => {
   it("presence shows remote user", async () => {
     const view = renderEditor(server.url, { docId: "presence-1" });
     await ready(view);
-    const list = () => view.container.querySelectorAll("[role=toolbar] ul.as-presence > li");
+    const list = () => view.container.querySelectorAll("ul.as-presence > li");
     expect(list()).toHaveLength(0);
     const remote = await connectPresence(server.url, "presence-1", { name: "Ben", color: "#f00" });
     await waitFor(() => expect(list()).toHaveLength(1), { timeout: 2000 });

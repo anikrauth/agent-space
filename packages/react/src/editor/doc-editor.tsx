@@ -1,3 +1,4 @@
+import { PresenceList } from "../presence/presence-list";
 import { Toolbar } from "../toolbar/toolbar";
 import { Content } from "./content";
 import { Root, type DocEditorRootProps } from "./root";
@@ -10,6 +11,7 @@ function DocEditorComponent({ toolbar = "default", ...props }: DocEditorProps) {
   return (
     <Root {...props}>
       {toolbar === "default" && <Toolbar />}
+      <PresenceList />
       <Content />
     </Root>
   );
