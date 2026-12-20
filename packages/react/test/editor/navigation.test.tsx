@@ -62,15 +62,16 @@ describe("editor lifecycle", () => {
     await waitFor(() => expect(destroyedProvider("nav-unmount")?.doc.isDestroyed).toBe(true));
   });
 
-  it("a new getToken re-requests and keeps the connection when the token is unchanged", async () => {
+  it("a new inline getToken does not refetch or reconnect", async () => {
     const first = vi.fn(() => Promise.resolve("ed1"));
     const view = renderEditor(server.url, { docId: "nav-token", getToken: first });
     await waitFor(() => expect(view.sink.status?.state).toBe("connected"), { timeout: 2000 });
-    const second = vi.fn(() => Promise.resolve("ed1"));
+    const second = vi.fn(() => Promise.resolve("ed2"));
     view.rerenderWith({ docId: "nav-token", getToken: second });
-    await waitFor(() => expect(second).toHaveBeenCalledTimes(1));
+    view.rerenderWith({ docId: "nav-token", getToken: () => Promise.resolve("ed1") });
     await new Promise((resolve) => setTimeout(resolve, 200));
     expect(first).toHaveBeenCalledTimes(1);
+    expect(second).not.toHaveBeenCalled();
     expect(socketsFor("nav-token")).toHaveLength(1);
     expect(socketsFor("nav-token")[0]!.readyState).toBe(WebSocket.OPEN);
     expect(view.sink.status?.state).toBe("connected");
