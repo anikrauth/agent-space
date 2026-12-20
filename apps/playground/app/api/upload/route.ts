@@ -3,13 +3,18 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { EXTENSIONS, MAX_UPLOAD_BYTES, UPLOAD_DIR } from "@/lib/uploads";
+import { EXTENSIONS, MAX_UPLOAD_BYTES, MULTIPART_OVERHEAD_BYTES, UPLOAD_DIR } from "@/lib/uploads";
 
 export const runtime = "nodejs";
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
 
+const declaredLength = (request: Request) => Number(request.headers.get("content-length"));
+
 export async function POST(request: Request) {
+  if (declaredLength(request) > MAX_UPLOAD_BYTES + MULTIPART_OVERHEAD_BYTES) {
+    return fail("Image is larger than 5 MiB", 413);
+  }
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");
   if (!(file instanceof File)) return fail("Expected a file field", 400);
