@@ -31,6 +31,7 @@ describe("auth timeout", () => {
     const factory = createProviderFactory({
       serverUrl: url,
       token: "slow",
+      getToken: () => Promise.resolve("ed1"),
       onStatus: (status) => statuses.push(status),
     });
     const provider = factory("doc-timeout", new Map()) as unknown as WebsocketProvider;

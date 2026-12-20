@@ -22,7 +22,7 @@ export function EditorShell({ docId, userId, sync }: EditorShellProps) {
         </h1>
         <UserPicker docId={docId} activeId={user.id} />
       </header>
-      <DocView key={`${docId}:${user.id}`} docId={docId} userId={user.id} sync={sync} />
+      <DocView docId={docId} userId={user.id} sync={sync} />
     </main>
   );
 }

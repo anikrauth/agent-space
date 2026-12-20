@@ -11,13 +11,15 @@ import { useEditorStore } from "../store/context";
 type Created = { provider: DestroyableProvider; doc: Y.Doc | undefined };
 
 export function useProviderFactory(token: string | null) {
-  const { serverUrl } = useAgentspaceConfig();
+  const { serverUrl, getToken } = useAgentspaceConfig();
   const setStatus = useEditorStore((s) => s.setStatus);
   const setPresence = useEditorStore((s) => s.setPresence);
   const setTitle = useEditorStore((s) => s.setTitle);
   const setYdoc = useEditorStore((s) => s.setYdoc);
   const created = useRef<Created[]>([]);
   const mounted = useRef(false);
+  const latestGetToken = useRef(getToken);
+  latestGetToken.current = getToken;
 
   useEffect(() => {
     const live = created.current;
@@ -36,7 +38,12 @@ export function useProviderFactory(token: string | null) {
 
   return useMemo(() => {
     if (token === null) return null;
-    const factory = createProviderFactory({ serverUrl, token, onStatus: setStatus });
+    const factory = createProviderFactory({
+      serverUrl,
+      token,
+      getToken: () => latestGetToken.current(),
+      onStatus: setStatus,
+    });
     return (id: string, docMap: Map<string, Y.Doc>): Provider => {
       const provider = factory(id, docMap);
       watchPresence(provider as unknown as WebsocketProvider, setPresence);

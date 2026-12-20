@@ -22,6 +22,7 @@ type Options = {
   token?: string;
   readOnly?: boolean;
   getToken?: () => Promise<string>;
+  user?: typeof USER;
   strict?: boolean;
 };
 
@@ -31,7 +32,7 @@ function StatusProbe({ sink }: { sink: Sink }) {
   return null;
 }
 
-type Rerender = Pick<Options, "docId" | "readOnly" | "getToken">;
+type Rerender = Pick<Options, "docId" | "readOnly" | "getToken" | "user">;
 
 export function renderEditor(url: string, options: Options) {
   const sink: Sink = {};
@@ -39,9 +40,9 @@ export function renderEditor(url: string, options: Options) {
   const onReady = (handle: EditorHandle) => {
     sink.handle = handle;
   };
-  const ui = ({ docId, readOnly, getToken = initialGetToken }: Rerender) => (
+  const ui = ({ docId, readOnly, getToken = initialGetToken, user = USER }: Rerender) => (
     <AgentspaceProvider serverUrl={url} getToken={getToken}>
-      <DocEditor.Root docId={docId} user={USER} readOnly={readOnly} onReady={onReady}>
+      <DocEditor.Root docId={docId} user={user} readOnly={readOnly} onReady={onReady}>
         <DocEditor.Toolbar />
         <DocEditor.Content />
         <StatusProbe sink={sink} />

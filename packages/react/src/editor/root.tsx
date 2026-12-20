@@ -52,5 +52,5 @@ function RootForDoc({ docId, user, readOnly = false, className, onReady, childre
 }
 
 export function Root(props: DocEditorRootProps) {
-  return <RootForDoc key={props.docId} {...props} />;
+  return <RootForDoc key={`${props.docId}:${props.user.id}`} {...props} />;
 }

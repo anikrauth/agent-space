@@ -26,6 +26,7 @@ function setup(token: string) {
   const factory = createProviderFactory({
     serverUrl: server.url,
     token,
+    getToken: () => Promise.resolve(token),
     onStatus: (status) => statuses.push(status),
   });
   const provider = factory("doc-1", docMap) as unknown as WebsocketProvider;
@@ -91,6 +92,7 @@ describe("connected means synced", () => {
     const factory = createProviderFactory({
       serverUrl: server.url,
       token: "ed1",
+      getToken: () => Promise.resolve("ed1"),
       onStatus: (status) => log.push(`status:${status.state}`),
     });
     const provider = factory("doc-sync", docMap) as unknown as WebsocketProvider;
@@ -112,6 +114,7 @@ describe("reconnect", () => {
     const factory = createProviderFactory({
       serverUrl: server.url,
       token: "ed1",
+      getToken: () => Promise.resolve("ed1"),
       onStatus: (status) => log.push(`status:${status.state}`),
     });
     const provider = factory("doc-reconnect", new Map()) as unknown as WebsocketProvider;

@@ -26,6 +26,7 @@ describe("outage", () => {
     const factory = createProviderFactory({
       serverUrl: own.url,
       token: "ed1",
+      getToken: () => Promise.resolve("ed1"),
       onStatus: (status) => statuses.push(status),
     });
     const provider = factory("doc-outage", new Map()) as unknown as WebsocketProvider;

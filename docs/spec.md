@@ -293,7 +293,7 @@ Hooks take no `docId`. They read the nearest `DocEditor.Root` and must be used i
 
 | Hook | Returns |
 |---|---|
-| `useDocument()` | `{ status, title, ydoc }`. `status.state` is `connecting`, `connected`, `disconnected` or `rejected` (with `code`). `connected` means the first sync has completed. A 4400, 4401 or 4403 close is `rejected` and does not reconnect; a 4408 close (auth timeout) is `disconnected` and retries. |
+| `useDocument()` | `{ status, title, ydoc }`. `status.state` is `connecting`, `connected`, `disconnected` or `rejected` (with `code`). `connected` means the first sync has completed. A 4400 or 4403 close is `rejected` and does not reconnect; a 4408 close (auth timeout) is `disconnected` and retries. A 4401 close on a connection that has synced at least once triggers one `getToken()` refresh and a reconnect (also, `getToken` is called after every dropped connection so the next attempt carries a fresh token); it becomes `rejected` only if the fresh token equals the rejected one or `getToken` fails. A 4401 on a connection that never synced is `rejected` immediately. |
 | `usePresence()` | Connected users and agents |
 | `useEditorHandle()` | Imperative API: `focus`, `scrollToBlock`, `getBlockIds`. Returns `null` until the first sync. |
 

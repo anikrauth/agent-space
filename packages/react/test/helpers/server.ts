@@ -10,16 +10,18 @@ const USERS: Record<string, User> = {
   view: { id: "u3", name: "Viewer", role: "viewer" },
 };
 
+type Authenticate = (token: string, docId: string) => Promise<User | null>;
+
 type Seed = SerializedEditorState | ((docId: string) => SerializedEditorState | undefined);
 
 export async function startTestServer(
-  opts: { seed?: Seed; port?: number } = {},
+  opts: { seed?: Seed; port?: number; authenticate?: Authenticate } = {},
 ): Promise<{ url: string; close(): Promise<void>; server: AgentspaceServer }> {
-  const { seed, port: requestedPort } = opts;
+  const { seed, port: requestedPort, authenticate } = opts;
   const server = createServer({
     port: requestedPort,
     persistence: memoryAdapter(),
-    authenticate: async (token) => USERS[token] ?? null,
+    authenticate: authenticate ?? (async (token) => USERS[token] ?? null),
     initialState: async (docId) => {
       const content = typeof seed === "function" ? seed(docId) : seed;
       return content ? Y.encodeStateAsUpdate(await createYDoc({ content })) : null;
