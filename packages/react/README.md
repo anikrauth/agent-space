@@ -85,6 +85,6 @@ While the state is anything but `connected`, the content is read-only and the to
 
 ## Known limitations
 
-- **Collaborative undo can remove a collaborator's text when it undoes a new block.** If Ana creates a paragraph (or list item, or any other block) and Ben types into it, Ana's undo of that block removes Ben's text too, for both users. The narrower case of a text run is guarded: when Ana's undo would remove a text node Ben typed into, Ben's text survives with that node's formatting.
+- **Collaborative undo reverts Yjs insertions, not intentions.** A block Ana created that holds only her own text disappears on her undo even if Ben formatted it; a block or text node Ben typed into is kept, with Ben's text in it.
 - **Tokens are fetched once per mounted document.** A token that expires is not refreshed; the next reconnect is rejected with 4401.
 - **Changing `user` or `getToken` for the same `docId` does not reconnect.** Give the editor a `key` that includes the user id to remount it.
