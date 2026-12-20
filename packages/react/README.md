@@ -59,6 +59,8 @@ For a custom layout, compose the parts. Every exported component accepts `classN
 </DocEditor.Root>
 ```
 
+Presence: `DocEditor.Toolbar` does not render the collaborator list. Hosts using the headless parts render `<PresenceList />` themselves wherever they want it; `<DocEditor>` includes it.
+
 ## Next.js
 
 The editor uses the DOM, so it runs on the client only. Load it with `next/dynamic` and `ssr: false` from a client component:
@@ -69,6 +71,25 @@ import dynamic from "next/dynamic";
 
 const Editor = dynamic(() => import("./editor").then((m) => m.Editor), { ssr: false });
 ```
+
+## Pasting images
+
+Pass `uploadImage` to `AgentspaceProvider` to let editors paste image files:
+
+```tsx
+<AgentspaceProvider
+  serverUrl="wss://sync.example.com"
+  getToken={getToken}
+  uploadImage={async (file) => (await upload(file)).url}
+>
+```
+
+Its type is `(file: File) => Promise<string>`. Define it at module level, or memoize it, so its identity stays stable. The promise resolves to the URL of the stored image.
+
+- The editor uploads each pasted `image/*` file in order and inserts an image with the returned URL. This runs only while the editor is editable.
+- Without `uploadImage`, pasted image files are ignored. Text and HTML still paste as usual.
+- The URL must start with `http:` or `https:`. Any other result (`data:`, `blob:`, `javascript:`, a relative path) is rejected.
+- A rejected upload or an unsafe URL inserts nothing and is logged with `console.error`.
 
 ## Connection status
 
@@ -85,6 +106,6 @@ While the state is anything but `connected`, the content is read-only and the to
 
 ## Known limitations
 
-- **Collaborative undo can remove a collaborator's text when it undoes a new block.** If Ana creates a paragraph (or list item, or any other block) and Ben types into it, Ana's undo of that block removes Ben's text too, for both users. The narrower case of a text run is guarded: when Ana's undo would remove a text node Ben typed into, Ben's text survives with that node's formatting.
+- **Collaborative undo reverts Yjs insertions, not intentions.** A block Ana created that holds only her own text disappears on her undo even if Ben formatted it; a block or text node Ben typed into is kept, with Ben's text in it.
 - **Tokens are fetched once per mounted document.** A token that expires is not refreshed; the next reconnect is rejected with 4401.
 - **Changing `user` or `getToken` for the same `docId` does not reconnect.** Give the editor a `key` that includes the user id to remount it.

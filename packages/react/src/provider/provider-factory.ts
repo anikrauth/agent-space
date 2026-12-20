@@ -7,31 +7,73 @@ import { registerUndoFilter } from "./undo-filter";
 export type ProviderFactoryOptions = {
   serverUrl: string;
   token: string;
+  getToken: () => Promise<string>;
   onStatus: (status: ConnectionStatus) => void;
 };
 
 export type DestroyableProvider = Provider & { destroy(): void };
 
-export function createProviderFactory({ serverUrl, token, onStatus }: ProviderFactoryOptions) {
+export function createProviderFactory({ serverUrl, token, getToken, onStatus }: ProviderFactoryOptions) {
   return (id: string, docMap: Map<string, Y.Doc>): DestroyableProvider => {
     const doc = new Y.Doc();
     docMap.set(id, doc);
     registerUndoFilter(doc);
+    let last: ConnectionStatus["state"] | null = null;
+    let used = token;
+    let synced = false;
+    let alive = true;
+    let retrying = false;
+    const emit = (status: ConnectionStatus) => {
+      if (status.state === "disconnected" && last === "disconnected") return;
+      last = status.state;
+      onStatus(status);
+    };
     const provider = new WebsocketProvider(`${serverUrl.replace(/\/+$/, "")}/sync`, id, doc, {
       connect: false,
       params: { token },
       shouldReconnect: (event) => statusFromClose(event.code).state !== "rejected",
       disableBc: true,
     });
+    const refresh = () =>
+      getToken().then(
+        (fresh) => {
+          provider.params = { token: fresh };
+          return fresh;
+        },
+        () => null,
+      );
+    const retryRejected = () => {
+      emit({ state: "disconnected" });
+      const rejected = used;
+      retrying = true;
+      refresh().then((fresh) => {
+        if (!alive) return;
+        if (fresh === null || fresh === rejected) emit({ state: "rejected", code: 4401 });
+        else provider.connect();
+      });
+    };
     provider.on("status", ({ status }) => {
-      if (status === "connecting") onStatus({ state: status });
+      if (status !== "connecting") return;
+      used = String(provider.params.token);
+      if (last !== "disconnected") emit({ state: status });
     });
-    provider.on("sync", (synced) => {
-      if (synced) onStatus({ state: "connected" });
+    provider.on("sync", (isSynced) => {
+      if (!isSynced) return;
+      synced = true;
+      retrying = false;
+      emit({ state: "connected" });
     });
     provider.on("connection-close", (event) => {
-      onStatus(event ? statusFromClose(event.code) : { state: "disconnected" });
+      if (event?.code === 4401 && synced && !retrying) return retryRejected();
+      const status = event ? statusFromClose(event.code) : { state: "disconnected" as const };
+      emit(status);
+      if (status.state !== "rejected") void refresh();
     });
+    const destroy = provider.destroy.bind(provider);
+    provider.destroy = () => {
+      alive = false;
+      destroy();
+    };
     return provider as unknown as DestroyableProvider;
   };
 }

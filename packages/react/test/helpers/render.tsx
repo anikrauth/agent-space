@@ -5,6 +5,7 @@ import type { LexicalEditor } from "lexical";
 import { AgentspaceProvider } from "../../src/provider/agentspace-provider";
 import type { ConnectionStatus } from "../../src/provider/status";
 import { DocEditor } from "../../src/editor/doc-editor";
+import { PresenceList } from "../../src/presence/presence-list";
 import type { EditorHandle } from "../../src/editor/handle";
 import { EditorStoreContext, useEditorStore } from "../../src/store/context";
 import type { EditorStore } from "../../src/store/types";
@@ -22,7 +23,9 @@ type Options = {
   token?: string;
   readOnly?: boolean;
   getToken?: () => Promise<string>;
+  user?: typeof USER;
   strict?: boolean;
+  uploadImage?: (file: File) => Promise<string>;
 };
 
 function StatusProbe({ sink }: { sink: Sink }) {
@@ -31,7 +34,7 @@ function StatusProbe({ sink }: { sink: Sink }) {
   return null;
 }
 
-type Rerender = Pick<Options, "docId" | "readOnly" | "getToken">;
+type Rerender = Pick<Options, "docId" | "readOnly" | "getToken" | "user">;
 
 export function renderEditor(url: string, options: Options) {
   const sink: Sink = {};
@@ -39,10 +42,11 @@ export function renderEditor(url: string, options: Options) {
   const onReady = (handle: EditorHandle) => {
     sink.handle = handle;
   };
-  const ui = ({ docId, readOnly, getToken = initialGetToken }: Rerender) => (
-    <AgentspaceProvider serverUrl={url} getToken={getToken}>
-      <DocEditor.Root docId={docId} user={USER} readOnly={readOnly} onReady={onReady}>
+  const ui = ({ docId, readOnly, getToken = initialGetToken, user = USER }: Rerender) => (
+    <AgentspaceProvider serverUrl={url} getToken={getToken} uploadImage={options.uploadImage}>
+      <DocEditor.Root docId={docId} user={user} readOnly={readOnly} onReady={onReady}>
         <DocEditor.Toolbar />
+        <PresenceList />
         <DocEditor.Content />
         <StatusProbe sink={sink} />
       </DocEditor.Root>

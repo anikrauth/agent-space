@@ -1,4 +1,4 @@
-import { content, MOD, newDocId, typeText, waitEditable } from "./helpers/doc";
+import { content, focusEnd, MOD, newDocId, typeText, waitEditable } from "./helpers/doc";
 import { tool } from "./helpers/pair";
 import { expect, test, type OpenDoc } from "./fixtures/test";
 
@@ -76,5 +76,22 @@ test("undo of Ana's bold on Ben's text un-bolds it and keeps the text", async ({
   for (const page of [ana, ben]) {
     await expect(content(page).locator(".as-text-bold")).toHaveCount(0);
     await expect(content(page)).toHaveText("plain words");
+  }
+});
+
+test("undo of Ana's new paragraph keeps Ben's text (Ana created the block)", async ({ open }) => {
+  const { ana, ben } = await openBoth(open);
+  const second = (page: typeof ana) => content(page).locator(":scope > *").nth(1);
+  await focusEnd(ana);
+  await ana.keyboard.press("Enter");
+  await expect(content(ben).locator(":scope > *")).toHaveCount(2);
+  await typeText(ben, "B1");
+  await expect(second(ana)).toHaveText("B1");
+
+  await ana.keyboard.press(`${MOD}+z`);
+
+  for (const page of [ana, ben]) {
+    await expect(content(page).locator(":scope > *")).toHaveCount(2);
+    await expect(second(page)).toHaveText("B1");
   }
 });

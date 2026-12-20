@@ -2,12 +2,15 @@ import {
   $applyNodeReplacement,
   $getDocument,
   DecoratorNode,
+  type DOMConversionMap,
+  type DOMConversionOutput,
   type DOMExportOutput,
   type LexicalNode,
   type NodeKey,
   type SerializedLexicalNode,
   type Spread,
 } from "lexical";
+import { isSafeImageSrc } from "./image-src";
 
 export type SerializedImageNode = Spread<
   { src: string; alt: string; width: number | null },
@@ -36,9 +39,13 @@ export class ImageNode extends DecoratorNode<null> {
     return new ImageNode(node.__src, node.__alt, node.__width, node.__key);
   }
 
+  static importDOM(): DOMConversionMap {
+    return { img: () => ({ conversion: convertImageElement, priority: 1 }) };
+  }
+
   static importJSON(serialized: SerializedImageNode): ImageNode {
     return $createImageNode({
-      src: serialized.src,
+      src: isSafeImageSrc(serialized.src) ? serialized.src : "",
       alt: serialized.alt,
       width: serialized.width,
     });
@@ -74,7 +81,8 @@ export class ImageNode extends DecoratorNode<null> {
   }
 
   private writeAttrs(element: HTMLElement): void {
-    element.setAttribute("src", this.__src);
+    if (isSafeImageSrc(this.__src)) element.setAttribute("src", this.__src);
+    else element.removeAttribute("src");
     element.setAttribute("alt", this.__alt);
     if (this.__width === null) element.removeAttribute("width");
     else element.setAttribute("width", String(this.__width));
@@ -99,6 +107,20 @@ export class ImageNode extends DecoratorNode<null> {
   decorate(): null {
     return null;
   }
+}
+
+function convertImageElement(element: Node): DOMConversionOutput {
+  const img = element as HTMLImageElement;
+  const src = img.getAttribute("src") ?? "";
+  if (!isSafeImageSrc(src)) return { node: null };
+  const width = Number(img.getAttribute("width"));
+  return {
+    node: $createImageNode({
+      src,
+      alt: img.getAttribute("alt") ?? "",
+      width: Number.isFinite(width) && width > 0 ? width : null,
+    }),
+  };
 }
 
 export function $createImageNode({ src, alt = "", width = null }: ImageNodeInit): ImageNode {

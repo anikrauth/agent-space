@@ -10,7 +10,12 @@ afterEach(() => {
 });
 
 const create = (serverUrl: string) => {
-  const factory = createProviderFactory({ serverUrl, token: "t", onStatus: () => undefined });
+  const factory = createProviderFactory({
+    serverUrl,
+    token: "t",
+    getToken: () => Promise.resolve("t"),
+    onStatus: () => undefined,
+  });
   const provider = factory("doc-1", new Map()) as unknown as WebsocketProvider;
   providers.push(provider);
   return provider;

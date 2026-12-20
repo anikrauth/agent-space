@@ -9,6 +9,7 @@ import { ImageNode } from "./image-node";
 
 export * from "./horizontal-rule-node";
 export * from "./image-node";
+export { isSafeImageSrc } from "./image-src";
 
 export const DOC_NODES: ReadonlyArray<Klass<LexicalNode>> = [
   HeadingNode,

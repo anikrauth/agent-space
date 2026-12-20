@@ -6,6 +6,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { resolveServerUrl } from "@/lib/config";
 import { exposeTestHook } from "@/lib/test-hook";
 import { tokenGetter } from "@/lib/tokens";
+import { uploadImage } from "@/lib/upload-image";
 import { findUser } from "@/lib/users";
 
 type DocViewProps = { docId: string; userId: string; sync?: string };
@@ -14,7 +15,11 @@ export default function DocView({ docId, userId, sync }: DocViewProps) {
   const { id, name, color, role } = findUser(userId);
 
   return (
-    <AgentspaceProvider serverUrl={resolveServerUrl(sync ?? null)} getToken={tokenGetter(id)}>
+    <AgentspaceProvider
+      serverUrl={resolveServerUrl(sync ?? null)}
+      getToken={tokenGetter(id)}
+      uploadImage={uploadImage}
+    >
       <DocEditor.Root
         docId={docId}
         user={{ id, name, color }}

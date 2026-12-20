@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor, within } from "@testing-library/react";
 import { $createParagraphNode, $createTextNode, $getRoot } from "lexical";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { DocEditor } from "../../src/editor/doc-editor";
@@ -108,6 +108,12 @@ describe("Toolbar", () => {
       expect(view.content().querySelector('img[src="https://x.test/a.png"]')).not.toBeNull(),
     );
     expect(view.sink.store!.getState().linkPopover.open).toBe(false);
+  });
+
+  it("toolbar renders no collaborator list", async () => {
+    const view = await open();
+    const toolbar = view.getByRole("toolbar", { name: "Formatting" });
+    expect(within(toolbar).queryByRole("list", { name: "Collaborators" })).toBeNull();
   });
 
   it("undo button disabled initially, enabled after typing", async () => {

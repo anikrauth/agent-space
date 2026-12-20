@@ -1,0 +1,383 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Project",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups",
+      "name": "Agentspace Phase 2 Follow-ups",
+      "description": "Close every item the Phase 2 mission report deferred, so Phase 3 starts from a clean editor.",
+      "identifier": "agentspace-phase-2-followups",
+      "startDate": "2026-12-20",
+      "subjectOf": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:brief"
+        }
+      ]
+    },
+    {
+      "@type": "Report",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:brief",
+      "name": "Mission Brief — Agentspace Phase 2 Follow-ups",
+      "about": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups"
+      },
+      "datePublished": "2026-12-20",
+      "creator": {
+        "@id": "urn:voltron:lion:main"
+      },
+      "abstract": "Close every item the Phase 2 mission report deferred, so Phase 3 starts from a clean editor.",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:success-criteria"
+          },
+          {
+            "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraints"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "urn:voltron:lion:main",
+      "additionalType": "https://schema.org/SoftwareApplication",
+      "name": "Black Agent",
+      "description": "Mission commander. Plans, delegates, gates, reports."
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope",
+      "name": "Scope",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:4"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:5"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:6"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:7"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:8"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:1",
+      "name": "Undo filter hardening: compose with a consumer's `deleteFilter`, skip deleted embeds, duck-type the undo manager, redo test.",
+      "description": "Undo filter hardening: compose with a consumer's `deleteFilter`, skip deleted embeds, duck-type the undo manager, redo test.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:2",
+      "name": "Whole-block undo keeps a collaborator's text typed into the block.",
+      "description": "Whole-block undo keeps a collaborator's text typed into the block.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:3",
+      "name": "Steady `disconnected` status during outages; block menu closes when the editor is not editable.",
+      "description": "Steady `disconnected` status during outages; block menu closes when the editor is not editable.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:4",
+      "name": "Token refresh on reconnect; `DocEditor.Root` reconnects when `user` changes without a `key`.",
+      "description": "Token refresh on reconnect; `DocEditor.Root` reconnects when `user` changes without a `key`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:5",
+      "name": "Image `src` restricted to `http:`/`https:` in the core image node, with `importDOM` for pasted `<img>`.",
+      "description": "Image `src` restricted to `http:`/`https:` in the core image node, with `importDOM` for pasted `<img>`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:6",
+      "name": "Image paste through an optional `uploadImage` hook, with a dev-only playground upload route.",
+      "description": "Image paste through an optional `uploadImage` hook, with a dev-only playground upload route.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:7",
+      "name": "Presence rendered by `<DocEditor>`, not by `DocEditor.Toolbar` (no duplicate list).",
+      "description": "Presence rendered by `<DocEditor>`, not by `DocEditor.Toolbar` (no duplicate list).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope:8",
+      "name": "CI actions off the Node 20 runtime, upstream Lexical issue drafted, changeset, full verification.",
+      "description": "CI actions off the Node 20 runtime, upstream Lexical issue drafted, changeset, full verification.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:scope"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope",
+      "name": "Out of Scope",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:4"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:5"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:1",
+      "name": "Filing the upstream Lexical issue (drafted only; the user files it).",
+      "description": "Filing the upstream Lexical issue (drafted only; the user files it).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:2",
+      "name": "Image resize, selection UI, drag-and-drop upload and production image storage.",
+      "description": "Image resize, selection UI, drag-and-drop upload and production image storage.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:3",
+      "name": "Suggestions, proposals, agent API and anything else in Phase 3.",
+      "description": "Suggestions, proposals, agent API and anything else in Phase 3.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:4",
+      "name": "Server package changes and the npm publish.",
+      "description": "Server package changes and the npm publish.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope:5",
+      "name": "Merging to `main` (needs the user's approval).",
+      "description": "Merging to `main` (needs the user's approval).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:out-of-scope"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:success-criteria",
+      "name": "Success Criteria",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:4"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:5"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:6"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:7"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:1",
+      "name": "Undo of Ana's new block keeps Ben's text on both peers and the peers converge — checked by `test/provider/undo-block.test.ts` and `e2e/undo.spec.ts` in 3 browsers.",
+      "description": "Undo of Ana's new block keeps Ben's text on both peers and the peers converge — checked by `test/provider/undo-block.test.ts` and `e2e/undo.spec.ts` in 3 browsers.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:2",
+      "name": "A consumer's own undo filter keeps working and redo after a filtered undo converges — checked by `test/provider/undo-filter-hardening.test.ts`.",
+      "description": "A consumer's own undo filter keeps working and redo after a filtered undo converges — checked by `test/provider/undo-filter-hardening.test.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:3",
+      "name": "During a server outage the status stays `disconnected` with no `connecting` flicker — checked by `test/provider/provider-factory.test.ts`.",
+      "description": "During a server outage the status stays `disconnected` with no `connecting` flicker — checked by `test/provider/provider-factory.test.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:4",
+      "name": "An expired token is replaced on reconnect without a `rejected` state, and a user change reconnects as the new user — checked by `test/provider/token-refresh.test.ts` and `test/editor/navigation.test.tsx`.",
+      "description": "An expired token is replaced on reconnect without a `rejected` state, and a user change reconnects as the new user — checked by `test/provider/token-refresh.test.ts` and `test/editor/navigation.test.tsx`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:5",
+      "name": "No unsafe image `src` reaches the DOM and pasted image files upload and insert — checked by `core test/nodes/image-dom.test.ts`, `test/editor/image-paste.test.tsx` and `e2e/paste.spec.ts`.",
+      "description": "No unsafe image `src` reaches the DOM and pasted image files upload and insert — checked by `core test/nodes/image-dom.test.ts`, `test/editor/image-paste.test.tsx` and `e2e/paste.spec.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:6",
+      "name": "An editor page shows exactly one collaborator list — checked by `test/editor/doc-editor.test.tsx` and `e2e/collab.spec.ts`.",
+      "description": "An editor page shows exactly one collaborator list — checked by `test/editor/doc-editor.test.tsx` and `e2e/collab.spec.ts`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:success-criteria"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:criterion:7",
+      "name": "lint, typecheck, unit tests, build, packaging and the full e2e suite (default and `CI=1`) pass — checked by the Task 8 verification run and CI on the PR.",
+      "description": "lint, typecheck, unit tests, build, packaging and the full e2e suite (default and `CI=1`) pass — checked by the Task 8 verification run and CI on the PR.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:success-criteria"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraints",
+      "name": "Constraints",
+      "itemListElement": [
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:1"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:2"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:3"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:4"
+        },
+        {
+          "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:5"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:1",
+      "name": "All Phase 2 Global Constraints hold: Lexical 0.54.0 exactly, no HistoryPlugin, ≤150 lines per file, no comments, `cn()`, per-editor Zustand store with selectors.",
+      "description": "All Phase 2 Global Constraints hold: Lexical 0.54.0 exactly, no HistoryPlugin, ≤150 lines per file, no comments, `cn()`, per-editor Zustand store with selectors.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:2",
+      "name": "Amended 4401 rule: one token refresh and retry only after a prior sync; otherwise terminal `rejected`.",
+      "description": "Amended 4401 rule: one token refresh and retry only after a prior sync; otherwise terminal `rejected`.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:3",
+      "name": "Image `src`: `http:` and `https:` only; playground uploads PNG/JPEG/GIF/WebP up to 5 MiB, no SVG.",
+      "description": "Image `src`: `http:` and `https:` only; playground uploads PNG/JPEG/GIF/WebP up to 5 MiB, no SVG.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:4",
+      "name": "Work runs on branch `phase-2-followups`; pushing and the PR need the user's go-ahead.",
+      "description": "Work runs on branch `phase-2-followups`; pushing and the PR need the user's go-ahead.",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraints"
+      }
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraint:5",
+      "name": "Assumption: one undo press undoes exactly one stack step (ruling in Task 2, flagged to the user).",
+      "description": "Assumption: one undo press undoes exactly one stack step (ruling in Task 2, flagged to the user).",
+      "inDefinedTermSet": {
+        "@id": "urn:voltron:mission:agentspace-phase-2-followups:constraints"
+      }
+    }
+  ]
+}

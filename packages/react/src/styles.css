@@ -410,6 +410,13 @@
   list-style: none;
 }
 
+.as-presence-row {
+  justify-content: flex-end;
+  margin: 0;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--as-border);
+}
+
 .as-presence-user {
   display: inline-flex;
   align-items: center;

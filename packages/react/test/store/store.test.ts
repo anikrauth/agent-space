@@ -14,4 +14,20 @@ describe("createEditorStore", () => {
     a.getState().closeLinkPopover();
     expect(a.getState().linkPopover).toEqual({ open: false, url: "", kind: "link" });
   });
+
+  it("closes the block menu when the editor stops being editable", () => {
+    const store = createEditorStore();
+    store.getState().setStatus({ state: "connected" });
+    store.getState().setBlockMenuOpen(true);
+    store.getState().setStatus({ state: "disconnected" });
+    expect(store.getState().blockMenuOpen).toBe(false);
+    store.getState().setStatus({ state: "connected" });
+    expect(store.getState().blockMenuOpen).toBe(false);
+
+    store.getState().setBlockMenuOpen(true);
+    store.getState().setReadOnly(true);
+    expect(store.getState().blockMenuOpen).toBe(false);
+    store.getState().setReadOnly(false);
+    expect(store.getState().blockMenuOpen).toBe(false);
+  });
 });

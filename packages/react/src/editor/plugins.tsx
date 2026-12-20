@@ -18,6 +18,7 @@ import { BlockIdsPlugin } from "./block-ids-plugin";
 import { CursorsContext } from "./cursors-context";
 import { EditorStatePlugin } from "./editor-state-plugin";
 import type { EditorHandle } from "./handle";
+import { ImagePastePlugin } from "./image-paste-plugin";
 import { useProviderFactory } from "./use-provider-factory";
 import { useToken } from "./use-token";
 
@@ -58,6 +59,7 @@ export function EditorPlugins({ docId, user, readOnly, onReady }: EditorPluginsP
       <EditorStatePlugin readOnly={readOnly} onReady={onReady} />
       <ToolbarStatePlugin />
       <ShortcutsPlugin />
+      <ImagePastePlugin />
       <LinkPopover />
     </>
   );

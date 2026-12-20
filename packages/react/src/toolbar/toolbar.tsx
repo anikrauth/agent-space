@@ -2,7 +2,6 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { REDO_COMMAND, UNDO_COMMAND } from "lexical";
 import { Redo2, Undo2 } from "lucide-react";
 import { cn } from "../lib/cn";
-import { PresenceList } from "../presence/presence-list";
 import { useEditorStore } from "../store/context";
 import { selectEditable } from "../store/editor-store";
 import { BlockMenu } from "./block-menu";
@@ -70,7 +69,6 @@ export function Toolbar({ className }: ToolbarProps) {
           onClick={() => editor.dispatchCommand(REDO_COMMAND, undefined)}
         />
       </div>
-      <PresenceList />
     </div>
   );
 }

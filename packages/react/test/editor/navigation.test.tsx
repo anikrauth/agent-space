@@ -2,7 +2,7 @@ import { cleanup, waitFor } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { WebsocketProvider } from "y-websocket";
 import { $createParagraphNode, $createTextNode, $getRoot } from "lexical";
-import { connect, disconnectAll, docTexts, paragraphs, until } from "../helpers/client";
+import { connect, connectPresence, disconnectAll, docTexts, paragraphs, until } from "../helpers/client";
 import { renderEditor } from "../helpers/render";
 import { startTestServer } from "../helpers/server";
 import { trackSockets } from "../helpers/sockets";
@@ -75,6 +75,33 @@ describe("editor lifecycle", () => {
     expect(socketsFor("nav-token")).toHaveLength(1);
     expect(socketsFor("nav-token")[0]!.readyState).toBe(WebSocket.OPEN);
     expect(view.sink.status?.state).toBe("connected");
+  });
+
+  it("changing user without a key reconnects as the new user", async () => {
+    const seen: string[] = [];
+    const own = await startTestServer({
+      authenticate: async (token) => {
+        seen.push(token);
+        return { id: token, name: token, role: "editor" };
+      },
+    });
+    try {
+      const view = renderEditor(own.url, { docId: "nav-user", getToken: () => Promise.resolve("ed1") });
+      await waitFor(() => expect(view.sink.status?.state).toBe("connected"), { timeout: 2000 });
+      const watcher = await connectPresence(own.url, "nav-user", { name: "Watcher", color: "#000" }, "watch");
+      const names = () =>
+        [...watcher.awareness.getStates().values()].map((s) => (s as { name?: string }).name);
+      await waitFor(() => expect(names()).toContain("Ed One"), { timeout: 2000 });
+
+      const next = { id: "u2", name: "Ed Two", color: "#dc2626" };
+      view.rerenderWith({ docId: "nav-user", getToken: () => Promise.resolve("ed2"), user: next });
+      await waitFor(() => expect(names()).toContain("Ed Two"), { timeout: 3000 });
+      expect(names()).not.toContain("Ed One");
+      expect(seen.filter((t) => t !== "watch").at(-1)).toBe("ed2");
+      await waitFor(() => expect(view.sink.status?.state).toBe("connected"), { timeout: 2000 });
+    } finally {
+      await own.close();
+    }
   });
 
   it("StrictMode remount keeps the provider alive", async () => {

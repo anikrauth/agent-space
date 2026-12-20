@@ -1,45 +1,48 @@
-// Undoing the insertion of a v1 text node (a Y.Map marker embedded before its characters) would orphan text other clients typed into that node, so the marker is kept while such text survives.
+// Undoing the insertion of a v1 text node or block would orphan text other clients typed into it, so an occupied marker or block is kept, and once one is kept the rest of the stack waits so one undo never reaches an earlier step.
 import * as Y from "yjs";
+import { blockOf, isBlockOccupied, isTextMarkerOccupied, markerOf } from "./undo-occupancy";
 
-const isTextMarker = (item: Y.Item): boolean =>
-  item.parent instanceof Y.XmlText &&
-  item.content instanceof Y.ContentType &&
-  item.content.type instanceof Y.Map &&
-  item.content.type.get("__type") !== "linebreak";
+const wrapped = new WeakSet<object>();
 
-const markerOf = (item: Y.Item): Y.Item | null => {
-  if (isTextMarker(item)) return item;
-  const owner = item.parent instanceof Y.Map ? item.parent._item : null;
-  return owner !== null && isTextMarker(owner) ? owner : null;
-};
-
-const contains = (item: Y.Item, id: Y.ID): boolean =>
-  id.client === item.id.client &&
-  id.clock >= item.id.clock &&
-  id.clock < item.id.clock + item.length;
-
-function isOccupied(marker: Y.Item): boolean {
-  const run: Y.Item[] = [marker];
-  for (let item = marker.right; item !== null; item = item.right) {
-    if (item.content instanceof Y.ContentType) return false;
-    const { origin } = item;
-    const typedInto =
-      !item.deleted &&
-      item.content instanceof Y.ContentString &&
-      origin !== null &&
-      run.some((prior) => contains(prior, origin));
-    if (typedInto) return true;
-    run.push(item);
-  }
-  return false;
+export function isUndoManager(origin: unknown): origin is Y.UndoManager {
+  if (typeof origin !== "object" || origin === null) return false;
+  const candidate = origin as { deleteFilter?: unknown; undoStack?: unknown };
+  return typeof candidate.deleteFilter === "function" && Array.isArray(candidate.undoStack);
 }
 
+const mayDelete = (item: Y.Item, undoer: number): boolean => {
+  const block = blockOf(item);
+  if (block !== null && isBlockOccupied(block, undoer)) return false;
+  const marker = markerOf(item);
+  return marker === null || !isTextMarkerOccupied(marker);
+};
+
+const poppedStack = (manager: Y.UndoManager): unknown[] | null => {
+  if (manager.undoing) return manager.undoStack;
+  return manager.redoing ? manager.redoStack : null;
+};
+
 export function registerUndoFilter(doc: Y.Doc): void {
+  let held: { stack: unknown[]; below: unknown[] } | null = null;
+  const hold = (manager: Y.UndoManager): void => {
+    const stack = poppedStack(manager);
+    if (held === null && stack !== null) held = { stack, below: stack.splice(0) };
+  };
   doc.on("beforeTransaction", (tr: Y.Transaction) => {
-    if (!(tr.origin instanceof Y.UndoManager)) return;
-    tr.origin.deleteFilter = (item) => {
-      const marker = markerOf(item);
-      return marker === null || !isOccupied(marker);
+    const manager = tr.origin;
+    if (!isUndoManager(manager) || wrapped.has(manager)) return;
+    wrapped.add(manager);
+    const previous = manager.deleteFilter;
+    manager.deleteFilter = (item) => {
+      if (!previous(item)) return false;
+      if (mayDelete(item, doc.clientID)) return true;
+      hold(manager);
+      return false;
     };
+  });
+  doc.on("afterTransaction", () => {
+    if (held === null) return;
+    held.stack.unshift(...held.below);
+    held = null;
   });
 }

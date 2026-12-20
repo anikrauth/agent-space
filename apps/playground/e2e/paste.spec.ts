@@ -1,6 +1,6 @@
 import { blockIds, content, newDocId, newParagraph, typeText, waitEditable } from "./helpers/doc";
 import { setSelection } from "./helpers/selection";
-import { copySelection, pasteHtml, pasteStored } from "./helpers/clipboard";
+import { copySelection, pasteHtml, pasteImage, pasteStored } from "./helpers/clipboard";
 import { expect, test } from "./fixtures/test";
 
 test("pasted html becomes an h2 and a two item list", async ({ open }) => {
@@ -33,4 +33,20 @@ test("copy and paste keeps block ids unique and stable", async ({ open }) => {
   const after = await blockIds(page);
   expect(new Set(after).size).toBe(after.length);
   expect(after.slice(0, original.length)).toEqual(original);
+});
+
+test("pasting an image file inserts it for both users", async ({ open }) => {
+  const docId = newDocId("paste-image");
+  const ana = await open({ docId, user: "ana" });
+  const ben = await open({ docId, user: "ben" });
+  await waitEditable(ana);
+  await waitEditable(ben);
+  await content(ana).click();
+
+  await pasteImage(ana);
+
+  await expect(content(ana).locator("img")).toHaveCount(1);
+  await expect(content(ben).locator("img")).toHaveCount(1);
+  expect(await content(ana).locator("img").getAttribute("src")).toMatch(/^http:\/\//);
+  expect(await content(ben).locator("img").getAttribute("src")).toMatch(/^http:\/\//);
 });
